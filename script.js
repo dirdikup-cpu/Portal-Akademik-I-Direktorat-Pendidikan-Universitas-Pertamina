@@ -1,3 +1,5 @@
+const AI_BOT_URL = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
+
 const servicesData = [
   {
     id: "dokkel-legalisir",
@@ -206,10 +208,9 @@ function renderQuickGuides() {
     .join("");
 
   document.querySelectorAll("[data-guide]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       openDrawer();
-      appendChat(btn.dataset.guide, "user");
-      appendChat(replyBot(btn.dataset.guide), "bot");
+      await handleUserQuestion(btn.dataset.guide);
     });
   });
 }
@@ -311,7 +312,7 @@ function appendChat(text, sender = "bot") {
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-function replyBot(question) {
+function fallbackReply(question) {
   const q = question.toLowerCase();
   if (q.includes("ipk") || q.includes("sscasn") || q.includes("pddikti")) {
     return "Silakan isi IPK secara manual sesuai Transkrip Nilai resmi, siapkan bukti pendukung (screenshot SSCASN/PDDikti, transkrip, serta konfirmasi riwayat pengulangan/cuci nilai bila diminta), dan Surat Keterangan keabsahan Transkrip diproses sebelum batas waktu pendaftaran.";
@@ -326,6 +327,38 @@ function replyBot(question) {
     return "Masa studi normal program sarjana adalah 8 semester (maksimal 16 semester / 8 tahun). Kebutuhan surat keterangan perkiraan lulus normal dikoordinasikan ke Admin Fakultas.";
   }
   return "Terima kasih. Untuk tindak lanjut lebih rinci, silakan hubungi kanal resmi Direktorat Pendidikan dengan mencantumkan Nama, NIM, dan Program Studi.";
+}
+
+async function replyBot(question) {
+  if (!AI_BOT_URL || AI_BOT_URL.includes("NAMA-WORKER-KAMU")) {
+    return fallbackReply(question);
+  }
+  try {
+    const res = await fetch(AI_BOT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: question })
+    });
+    if (!res.ok) throw new Error("Gagal menghubungi endpoint AI");
+    const data = await res.json();
+    return data.reply || fallbackReply(question);
+  } catch (err) {
+    return fallbackReply(question);
+  }
+}
+
+async function handleUserQuestion(question) {
+  appendChat(question, "user");
+  appendChat("Sedang mengetik jawaban...", "bot");
+  const loadingBubble = chatMessages.lastElementChild;
+
+  const answer = await replyBot(question);
+  if (loadingBubble) {
+    loadingBubble.textContent = answer;
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  } else {
+    appendChat(answer, "bot");
+  }
 }
 
 document.getElementById("fab-chat-btn").addEventListener("click", () => {
@@ -344,21 +377,18 @@ document.getElementById("footer-hotline-btn").addEventListener("click", openDraw
 });
 
 document.querySelectorAll(".reply-chip").forEach((chip) => {
-  chip.addEventListener("click", () => {
-    const q = chip.dataset.q;
-    appendChat(q, "user");
-    appendChat(replyBot(q), "bot");
+  chip.addEventListener("click", async () => {
+    await handleUserQuestion(chip.dataset.q);
   });
 });
 
-document.getElementById("chat-form").addEventListener("submit", (e) => {
+document.getElementById("chat-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const input = document.getElementById("chat-input");
   const val = input.value.trim();
   if (!val) return;
-  appendChat(val, "user");
-  appendChat(replyBot(val), "bot");
   input.value = "";
+  await handleUserQuestion(val);
 });
 
 // Init
