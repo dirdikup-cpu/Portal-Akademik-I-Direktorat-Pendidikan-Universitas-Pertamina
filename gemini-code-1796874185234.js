@@ -1,0 +1,358 @@
+const servicesData = [
+  {
+    id: "dokkel-legalisir",
+    title: "Legalisir, Ijazah & Transkrip",
+    category: "Dokumen Kelulusan",
+    sla: "Maks. 15 Hari Kerja",
+    summary: "Pengajuan dokumen kelulusan, versi Bahasa Inggris, dan legalisir sesuai prosedur.",
+    steps: [
+      "Ajukan permohonan melalui kanal resmi dan pastikan administrasi/pembayaran terkonfirmasi.",
+      "Estimasi pengerjaan maksimal 15 hari kerja (tidak termasuk akhir pekan, libur nasional, dan cuti bersama).",
+      "Pengambilan langsung wajib membawa identitas asli (KTP/KTM/SIM); jika diwakilkan wajib membawa Surat Kuasa asli bermeterai Rp10.000 fisik/basah."
+    ]
+  },
+  {
+    id: "pddikti-sscasn",
+    title: "Koreksi / Sinkronisasi IPK & PDDikti",
+    category: "Data & PDDikti",
+    sla: "Proses Verifikasi",
+    summary: "Panduan pengisian IPK di SSCASN dan proses Surat Keterangan keabsahan transkrip.",
+    steps: [
+      "Isi nilai IPK secara manual sesuai Transkrip Nilai resmi universitas yang sah dan valid.",
+      "Siapkan tangkapan layar SSCASN/PDDikti, pindaian transkrip, serta konfirmasi riwayat pengulangan/cuci nilai bila diminta.",
+      "Surat Keterangan keabsahan Transkrip diproses sebagai dokumen pendukung sebelum batas waktu pendaftaran berakhir."
+    ]
+  },
+  {
+    id: "jadwal-ujian",
+    title: "Jadwal Perkuliahan, UAS & Libur",
+    category: "Jadwal & Ujian",
+    sla: "Kalender Resmi",
+    summary: "Informasi periode UAS, ketentuan libur/cuti bersama, dan penggantian perkuliahan.",
+    steps: [
+      "Pantau jadwal UAS (11–22 Januari 2027) dan jadwal kelas secara berkala di SIUP serta Kalender Akademik.",
+      "Ketentuan libur dan cuti bersama mengikuti SKB 3 Menteri serta surat edaran resmi yang berlaku.",
+      "Perkuliahan yang dialihkan atau praktikum luring menyesuaikan ketentuan penggantian jadwal dan dosen pengampu."
+    ]
+  },
+  {
+    id: "cuti-masa-studi",
+    title: "Cuti Kuliah & Masa Studi",
+    category: "Cuti & Administrasi",
+    sla: "Sesuai Ketentuan",
+    summary: "Pengajuan cuti akademik, ketentuan masa studi program sarjana, dan surat perkiraan lulus normal.",
+    steps: [
+      "Ikuti jadwal dan ketentuan administrasi/pembayaran pada periode akademik berjalan di SIUP.",
+      "Masa studi normal program sarjana adalah 8 semester (maksimal 16 semester atau 8 tahun sesuai Peraturan Akademik).",
+      "Kebutuhan surat keterangan perkiraan lulus normal (expected graduation date) dikoordinasikan melalui Admin Fakultas."
+    ]
+  }
+];
+
+const calendarData = {
+  ujian: [
+    { badge: "Ujian Akhir", title: "Jadwal UAS", desc: "Dilaksanakan pada 11–22 Januari 2027; detail mata kuliah dicek di SIUP." },
+    { badge: "Layanan Loket", title: "Senin–Jumat (08.00–16.00 WIB)", desc: "Pelayanan di Loket Direktorat Pendidikan, Gedung Rektorat Lantai 1." },
+    { badge: "Koordinasi", title: "Cek SIUP & Dosen Pengampu", desc: "Pastikan pembaruan jadwal kelas dan ujian dipantau secara berkala." }
+  ],
+  libur: [
+    { badge: "24 Des 2026", title: "Cuti Bersama", desc: "Perkuliahan tidak diperkenankan dan digantikan sesuai ketentuan penggantian jadwal." },
+    { badge: "25 Des & 1 Jan", title: "Libur Nasional", desc: "Tidak ada perkuliahan reguler dan mengikuti jadwal penggantian yang berlaku." },
+    { badge: "28–31 Des 2026", title: "Pengalihan / Daring", desc: "Dialihkan ke jadwal lain atau daring; praktikum/studio/bengkel yang sulit daring tetap luring di jadwal lain." }
+  ],
+  dokkel: [
+    { badge: "15 Hari Kerja", title: "Estimasi Dokkel & Legalisir", desc: "Di luar akhir pekan, hari libur nasional, dan cuti bersama." },
+    { badge: "Maks. 2 Tahun", title: "Batas Waktu Penyimpanan", desc: "Melewati batas penyimpanan, risiko kerusakan/kehilangan di luar tanggung jawab unit." },
+    { badge: "8 Semester", title: "Masa Studi Normal S1", desc: "Batas maksimal masa studi 16 semester atau 8 tahun sesuai Peraturan Akademik." }
+  ]
+};
+
+const faqData = [
+  {
+    topic: "IPK & SSCASN",
+    q: "Bagaimana jika IPK di SSCASN/PDDikti berbeda dengan Transkrip Nilai?",
+    a: "Silakan isi nilai IPK secara manual sesuai Transkrip Nilai resmi universitas, serta siapkan bukti pendukung (screenshot SSCASN/PDDikti, transkrip, dan konfirmasi riwayat pengulangan/cuci nilai bila diminta) untuk penerbitan Surat Keterangan keabsahan Transkrip Nilai."
+  },
+  {
+    topic: "Dokkel",
+    q: "Berapa lama estimasi proses Dokkel atau legalisir dan bagaimana cara pengambilannya?",
+    a: "Estimasi pengerjaannya maksimal 15 hari kerja (tidak termasuk akhir pekan, libur nasional, dan cuti bersama). Pengambilan langsung membawa identitas asli, sedangkan pengambilan diwakilkan wajib membawa Surat Kuasa asli bermeterai Rp10.000 fisik/basah."
+  },
+  {
+    topic: "Kalender",
+    q: "Kapan jadwal UAS dan bagaimana aturan libur akhir tahun?",
+    a: "Jadwal UAS berlangsung pada 11–22 Januari 2027. Untuk periode akhir tahun, tidak ada libur 11 hari berturut-turut: 24 Des (cuti bersama), 25 Des & 1 Jan (libur nasional), serta 28–31 Des (dialihkan/daring; praktikum/studio/bengkel yang sulit daring tetap luring di jadwal lain)."
+  },
+  {
+    topic: "IPK & SSCASN",
+    q: "Bagaimana cara mengajukan surat perkiraan lulus normal (expected graduation date)?",
+    a: "Masa studi normal program sarjana adalah 8 semester. Untuk pembuatan surat keterangan perkiraan lulus normal, silakan koordinasikan dengan Admin Fakultas terkait."
+  }
+];
+
+const quickGuides = [
+  "Menyiapkan berkas & ambil Dokkel",
+  "Mengatasi selisih IPK saat daftar SSCASN",
+  "Mengecek jadwal UAS & ketentuan libur"
+];
+
+const servicesGrid = document.getElementById("services-grid");
+const calendarGrid = document.getElementById("calendar-grid");
+const faqList = document.getElementById("faq-list");
+const quickGuideList = document.getElementById("quick-guide-list");
+const searchInput = document.getElementById("global-search");
+
+let activeServiceCategory = "Semua";
+let activeFaqTopic = "Semua";
+
+function renderServices(keyword = "") {
+  const q = keyword.trim().toLowerCase();
+  const filtered = servicesData.filter((item) => {
+    const matchCat = activeServiceCategory === "Semua" || item.category === activeServiceCategory;
+    const matchText =
+      !q ||
+      item.title.toLowerCase().includes(q) ||
+      item.summary.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q);
+    return matchCat && matchText;
+  });
+
+  servicesGrid.innerHTML = filtered.length
+    ? filtered
+        .map(
+          (item) => `
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill-tag">${item.category}</span>
+            <span class="badge-sla">${item.sla}</span>
+          </div>
+          <h3>${item.title}</h3>
+          <p class="muted">${item.summary}</p>
+        </div>
+        <button type="button" class="card-link" data-service-id="${item.id}">Lihat alur & ketentuan →</button>
+      </article>
+    `
+        )
+        .join("")
+    : `<p class="muted">Tidak ada layanan yang cocok dengan kata kunci "${keyword}".</p>`;
+
+  document.querySelectorAll("[data-service-id]").forEach((btn) => {
+    btn.addEventListener("click", () => openServiceModal(btn.dataset.serviceId));
+  });
+}
+
+function renderCalendar(tabKey = "ujian") {
+  const items = calendarData[tabKey] || [];
+  calendarGrid.innerHTML = items
+    .map(
+      (item) => `
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="badge-sla">${item.badge}</span>
+        </div>
+        <h3>${item.title}</h3>
+        <p class="muted">${item.desc}</p>
+      </div>
+    </article>
+  `
+    )
+    .join("");
+}
+
+function renderFaq(keyword = "") {
+  const q = keyword.trim().toLowerCase();
+  const filtered = faqData.filter((item) => {
+    const matchTopic = activeFaqTopic === "Semua" || item.topic === activeFaqTopic;
+    const matchText = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+    return matchTopic && matchText;
+  });
+
+  faqList.innerHTML = filtered
+    .map(
+      (item, idx) => `
+    <div class="accordion-item ${idx === 0 ? "open" : ""}">
+      <button type="button" class="accordion-trigger">
+        <span>${item.q}</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-panel">${item.a}</div>
+    </div>
+  `
+    )
+    .join("");
+
+  document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      trigger.parentElement.classList.toggle("open");
+    });
+  });
+}
+
+function renderQuickGuides() {
+  quickGuideList.innerHTML = quickGuides
+    .map((text) => `<button type="button" class="guide-step-btn" data-guide="${text}">${text} →</button>`)
+    .join("");
+
+  document.querySelectorAll("[data-guide]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openDrawer();
+      appendChat(btn.dataset.guide, "user");
+      appendChat(replyBot(btn.dataset.guide), "bot");
+    });
+  });
+}
+
+// Modal Logic
+const modal = document.getElementById("service-modal");
+function openServiceModal(id) {
+  const item = servicesData.find((s) => s.id === id);
+  if (!item) return;
+  document.getElementById("modal-category").textContent = item.category;
+  document.getElementById("modal-title").textContent = item.title;
+  document.getElementById("modal-desc").textContent = item.summary;
+  document.getElementById("modal-meta").innerHTML = `<span>⏱ ${item.sla}</span>`;
+  document.getElementById("modal-steps").innerHTML = item.steps.map((st) => `<li>${st}</li>`).join("");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeServiceModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("close-modal-btn").addEventListener("click", closeServiceModal);
+document.getElementById("modal-close-secondary").addEventListener("click", closeServiceModal);
+document.getElementById("modal-ask-hotline").addEventListener("click", () => {
+  closeServiceModal();
+  openDrawer();
+});
+
+// Filter Tabs & Chips
+document.querySelectorAll(".tab-btn[data-category]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn[data-category]").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeServiceCategory = btn.dataset.category;
+    renderServices(searchInput.value);
+  });
+});
+
+document.querySelectorAll(".chip[data-filter]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    activeServiceCategory = chip.dataset.filter;
+    document.querySelectorAll(".tab-btn[data-category]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.category === activeServiceCategory);
+    });
+    renderServices(searchInput.value);
+    document.getElementById("layanan").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+document.querySelectorAll(".cal-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".cal-tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    renderCalendar(tab.dataset.cal);
+  });
+});
+
+document.querySelectorAll("#faq-topic-chips .chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#faq-topic-chips .chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    activeFaqTopic = chip.dataset.faqTopic;
+    renderFaq(searchInput.value);
+  });
+});
+
+searchInput.addEventListener("input", (e) => {
+  renderServices(e.target.value);
+  renderFaq(e.target.value);
+});
+
+document.getElementById("search-btn").addEventListener("click", () => {
+  renderServices(searchInput.value);
+  renderFaq(searchInput.value);
+  document.getElementById("layanan").scrollIntoView({ behavior: "smooth" });
+});
+
+// Drawer / Assistant Logic
+const drawer = document.getElementById("chat-drawer");
+const chatMessages = document.getElementById("chat-messages");
+
+function openDrawer() {
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+}
+
+function closeDrawer() {
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+}
+
+function appendChat(text, sender = "bot") {
+  const div = document.createElement("div");
+  div.className = `chat-msg ${sender}`;
+  div.textContent = text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function replyBot(question) {
+  const q = question.toLowerCase();
+  if (q.includes("ipk") || q.includes("sscasn") || q.includes("pddikti")) {
+    return "Silakan isi IPK secara manual sesuai Transkrip Nilai resmi, siapkan bukti pendukung (screenshot SSCASN/PDDikti, transkrip, serta konfirmasi riwayat pengulangan/cuci nilai bila diminta), dan Surat Keterangan keabsahan Transkrip diproses sebelum batas waktu pendaftaran.";
+  }
+  if (q.includes("dokkel") || q.includes("legalisir") || q.includes("ijazah") || q.includes("kuasa")) {
+    return "Estimasi Dokkel/legalisir maksimal 15 hari kerja di luar akhir pekan & hari libur. Pengambilan langsung membawa identitas asli; jika diwakilkan wajib Surat Kuasa asli bermeterai Rp10.000 fisik/basah.";
+  }
+  if (q.includes("uas") || q.includes("libur") || q.includes("nataru") || q.includes("jadwal")) {
+    return "Jadwal UAS 11–22 Januari 2027. Libur & cuti bersama mengikuti SKB 3 Menteri (24 Des cuti bersama, 25 Des & 1 Jan libur nasional, 28–31 Des dialihkan/daring).";
+  }
+  if (q.includes("studi") || q.includes("lulus") || q.includes("graduation")) {
+    return "Masa studi normal program sarjana adalah 8 semester (maksimal 16 semester / 8 tahun). Kebutuhan surat keterangan perkiraan lulus normal dikoordinasikan ke Admin Fakultas.";
+  }
+  return "Terima kasih. Untuk tindak lanjut lebih rinci, silakan hubungi kanal resmi Direktorat Pendidikan dengan mencantumkan Nama, NIM, dan Program Studi.";
+}
+
+document.getElementById("fab-chat-btn").addEventListener("click", () => {
+  drawer.classList.toggle("open");
+});
+document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
+document.getElementById("open-hotline-btn").addEventListener("click", openDrawer);
+document.getElementById("hero-assistant-btn").addEventListener("click", openDrawer);
+document.getElementById("open-hotline-from-guide").addEventListener("click", openDrawer);
+document.getElementById("footer-hotline-btn").addEventListener("click", openDrawer);
+
+["open-guide-btn", "footer-guide-btn"].forEach((id) => {
+  document.getElementById(id).addEventListener("click", () => {
+    document.getElementById("faq").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+document.querySelectorAll(".reply-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const q = chip.dataset.q;
+    appendChat(q, "user");
+    appendChat(replyBot(q), "bot");
+  });
+});
+
+document.getElementById("chat-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const input = document.getElementById("chat-input");
+  const val = input.value.trim();
+  if (!val) return;
+  appendChat(val, "user");
+  appendChat(replyBot(val), "bot");
+  input.value = "";
+});
+
+// Init
+renderServices();
+renderCalendar("ujian");
+renderFaq();
+renderQuickGuides();

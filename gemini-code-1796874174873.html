@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direktorat Pendidikan — Portal Akademik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">DP</span>
+        <div class="brand-text">
+          <strong>Direktorat Pendidikan</strong>
+          <span>Portal Layanan Akademik</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#layanan">Layanan</a>
+        <a href="#kalender">Kalender</a>
+        <a href="#faq">FAQ</a>
+        <button type="button" class="btn-ghost" id="open-guide-btn">Panduan Cepat</button>
+        <button type="button" class="btn-primary" id="open-hotline-btn">Hotline & Bantuan</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-tag">Layanan Akademik Terpadu</span>
+          <h1>Urusan akademik, <span>lebih mudah.</span></h1>
+          <p>
+            Akses cepat informasi dokumen kelulusan, jadwal & kalender akademik,
+            sinkronisasi data PDDikti/SSCASN, serta alur layanan Direktorat Pendidikan.
+          </p>
+
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+              type="search"
+              id="global-search"
+              placeholder="Cari layanan, legalisir, jadwal UAS, PDDikti, cuti..."
+              aria-label="Cari informasi akademik"
+            />
+            <button type="button" class="btn-primary" id="search-btn">Cari</button>
+          </div>
+
+          <div class="quick-chips" role="group" aria-label="Akses Cepat">
+            <button type="button" class="chip" data-filter="Dokumen Kelulusan">Dokumen Kelulusan</button>
+            <button type="button" class="chip" data-filter="Data & PDDikti">Data & PDDikti</button>
+            <button type="button" class="chip" data-filter="Jadwal & Ujian">Jadwal & Ujian</button>
+            <button type="button" class="chip" data-filter="Cuti & Administrasi">Cuti & Administrasi</button>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-top">
+            <span class="status-dot"></span>
+            <span>Status Layanan Hari Ini</span>
+          </div>
+          <h3>Loket & Hotline Aktif</h3>
+          <p class="muted">Senin – Jumat · 08.00 – 16.00 WIB (di luar hari libur nasional & cuti bersama)</p>
+          <div class="mini-stats">
+            <div>
+              <strong>≤ 15 Hari Kerja</strong>
+              <span>Estimasi Dokkel & Legalisir</span>
+            </div>
+            <div>
+              <strong>11–22 Jan 2027</strong>
+              <span>Jadwal UAS</span>
+            </div>
+          </div>
+          <button type="button" class="btn-secondary full-width" id="hero-assistant-btn">
+            Buka Asisten Panduan
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Jelajahi Layanan + Filter -->
+    <section id="layanan" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Eksplorasi Layanan</span>
+            <h2>Jelajahi Layanan</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter Layanan">
+            <button type="button" class="tab-btn active" data-category="Semua">Semua</button>
+            <button type="button" class="tab-btn" data-category="Dokumen Kelulusan">Dokumen Kelulusan</button>
+            <button type="button" class="tab-btn" data-category="Data & PDDikti">Data & PDDikti</button>
+            <button type="button" class="tab-btn" data-category="Jadwal & Ujian">Jadwal & Ujian</button>
+            <button type="button" class="tab-btn" data-category="Cuti & Administrasi">Cuti & Administrasi</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Kalender Akademik + Tab -->
+    <section id="kalender" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Jadwal & Periode</span>
+            <h2>Kalender Akademik</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Tab Kalender Akademik">
+            <button type="button" class="tab-btn cal-tab active" data-cal="ujian">Ujian & Perkuliahan</button>
+            <button type="button" class="tab-btn cal-tab" data-cal="libur">Libur & Nataru</button>
+            <button type="button" class="tab-btn cal-tab" data-cal="dokkel">Dokkel & Masa Studi</button>
+          </div>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion + Panduan Cepat -->
+    <section id="faq" class="section">
+      <div class="container faq-layout">
+        <div class="faq-main">
+          <div class="section-head compact-head">
+            <div>
+              <span class="eyebrow">Pusat Bantuan</span>
+              <h2>Pertanyaan yang Sering Diajukan</h2>
+            </div>
+          </div>
+
+          <div class="faq-chips" id="faq-topic-chips">
+            <button type="button" class="chip active" data-faq-topic="Semua">Semua</button>
+            <button type="button" class="chip" data-faq-topic="IPK & SSCASN">IPK & SSCASN</button>
+            <button type="button" class="chip" data-faq-topic="Dokkel">Dokkel</button>
+            <button type="button" class="chip" data-faq-topic="Kalender">Kalender</button>
+          </div>
+
+          <div class="accordion-list" id="faq-list"></div>
+        </div>
+
+        <aside class="guide-box">
+          <span class="pill-tag">Panduan Cepat</span>
+          <h3>Bingung mulai dari mana?</h3>
+          <p class="muted">
+            Pilih kebutuhan utamamu untuk melihat langkah ringkas sebelum menghubungi loket atau hotline.
+          </p>
+          <div class="guide-steps" id="quick-guide-list"></div>
+          <button type="button" class="btn-primary full-width" id="open-hotline-from-guide">
+            Tanya ke Hotline
+          </button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Direktorat Pendidikan</strong>
+        <p class="muted">Gedung Rektorat Lantai 1 · Senin–Jumat, 08.00–16.00 WIB</p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn-ghost" id="footer-guide-btn">Panduan Cepat</button>
+        <button type="button" class="btn-primary" id="footer-hotline-btn">Hotline Akademik</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Alur / Detail Layanan -->
+  <div class="modal-backdrop" id="service-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="pill-tag" id="modal-category">Layanan</span>
+          <h3 id="modal-title">Judul Layanan</h3>
+        </div>
+        <button type="button" class="icon-btn" id="close-modal-btn" aria-label="Tutup">✕</button>
+      </div>
+      <p id="modal-desc" class="muted"></p>
+      <div class="modal-meta" id="modal-meta"></div>
+      <h4>Alur & Ketentuan</h4>
+      <ol class="step-list" id="modal-steps"></ol>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" id="modal-close-secondary">Tutup</button>
+        <button type="button" class="btn-primary" id="modal-ask-hotline">Butuh Bantuan Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Button + Drawer Asisten / Hotline -->
+  <button type="button" class="fab-chat" id="fab-chat-btn" aria-label="Buka Asisten Hotline">
+    💬 <span>Hotline</span>
+  </button>
+
+  <aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <strong>Asisten Hotline DPK</strong>
+        <span>Jawaban cepat & panduan alur</span>
+      </div>
+      <button type="button" class="icon-btn" id="close-drawer-btn" aria-label="Tutup Asisten">✕</button>
+    </div>
+
+    <div class="drawer-body" id="chat-messages">
+      <div class="chat-msg bot">
+        Halo! Silakan pilih topik cepat di bawah atau ketik pertanyaanmu terkait layanan Direktorat Pendidikan.
+      </div>
+    </div>
+
+    <div class="quick-replies" id="quick-replies">
+      <button type="button" class="reply-chip" data-q="Perbedaan IPK di SSCASN/PDDikti">IPK SSCASN</button>
+      <button type="button" class="reply-chip" data-q="Estimasi & syarat ambil Dokkel">Ambil Dokkel</button>
+      <button type="button" class="reply-chip" data-q="Jadwal UAS & libur Nataru">Jadwal & Libur</button>
+      <button type="button" class="reply-chip" data-q="Expected graduation date / masa studi">Masa Studi</button>
+    </div>
+
+    <form class="drawer-input" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Tulis pertanyaan singkat..." required />
+      <button type="submit" class="btn-primary">Kirim</button>
+    </form>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
