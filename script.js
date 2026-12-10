@@ -117,7 +117,13 @@ const searchInput = document.getElementById("global-search");
 let activeServiceCategory = "Semua";
 let activeFaqTopic = "Semua";
 
+function onClick(id, handler) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("click", handler);
+}
+
 function renderServices(keyword = "") {
+  if (!servicesGrid) return;
   const q = keyword.trim().toLowerCase();
   const filtered = servicesData.filter((item) => {
     const matchCat = activeServiceCategory === "Semua" || item.category === activeServiceCategory;
@@ -155,6 +161,7 @@ function renderServices(keyword = "") {
 }
 
 function renderCalendar(tabKey = "ujian") {
+  if (!calendarGrid) return;
   const items = calendarData[tabKey] || [];
   calendarGrid.innerHTML = items
     .map(
@@ -174,6 +181,7 @@ function renderCalendar(tabKey = "ujian") {
 }
 
 function renderFaq(keyword = "") {
+  if (!faqList) return;
   const q = keyword.trim().toLowerCase();
   const filtered = faqData.filter((item) => {
     const matchTopic = activeFaqTopic === "Semua" || item.topic === activeFaqTopic;
@@ -203,6 +211,7 @@ function renderFaq(keyword = "") {
 }
 
 function renderQuickGuides() {
+  if (!quickGuideList) return;
   quickGuideList.innerHTML = quickGuides
     .map((text) => `<button type="button" class="guide-step-btn" data-guide="${text}">${text} →</button>`)
     .join("");
@@ -219,24 +228,32 @@ function renderQuickGuides() {
 const modal = document.getElementById("service-modal");
 function openServiceModal(id) {
   const item = servicesData.find((s) => s.id === id);
-  if (!item) return;
-  document.getElementById("modal-category").textContent = item.category;
-  document.getElementById("modal-title").textContent = item.title;
-  document.getElementById("modal-desc").textContent = item.summary;
-  document.getElementById("modal-meta").innerHTML = `<span>⏱ ${item.sla}</span>`;
-  document.getElementById("modal-steps").innerHTML = item.steps.map((st) => `<li>${st}</li>`).join("");
+  if (!item || !modal) return;
+  const catEl = document.getElementById("modal-category");
+  const titleEl = document.getElementById("modal-title");
+  const descEl = document.getElementById("modal-desc");
+  const metaEl = document.getElementById("modal-meta");
+  const stepsEl = document.getElementById("modal-steps");
+
+  if (catEl) catEl.textContent = item.category;
+  if (titleEl) titleEl.textContent = item.title;
+  if (descEl) descEl.textContent = item.summary;
+  if (metaEl) metaEl.innerHTML = `<span>⏱ ${item.sla}</span>`;
+  if (stepsEl) stepsEl.innerHTML = item.steps.map((st) => `<li>${st}</li>`).join("");
+
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
 }
 
 function closeServiceModal() {
+  if (!modal) return;
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
 }
 
-document.getElementById("close-modal-btn").addEventListener("click", closeServiceModal);
-document.getElementById("modal-close-secondary").addEventListener("click", closeServiceModal);
-document.getElementById("modal-ask-hotline").addEventListener("click", () => {
+onClick("close-modal-btn", closeServiceModal);
+onClick("modal-close-secondary", closeServiceModal);
+onClick("modal-ask-hotline", () => {
   closeServiceModal();
   openDrawer();
 });
@@ -247,7 +264,7 @@ document.querySelectorAll(".tab-btn[data-category]").forEach((btn) => {
     document.querySelectorAll(".tab-btn[data-category]").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeServiceCategory = btn.dataset.category;
-    renderServices(searchInput.value);
+    renderServices(searchInput ? searchInput.value : "");
   });
 });
 
@@ -257,8 +274,9 @@ document.querySelectorAll(".chip[data-filter]").forEach((chip) => {
     document.querySelectorAll(".tab-btn[data-category]").forEach((b) => {
       b.classList.toggle("active", b.dataset.category === activeServiceCategory);
     });
-    renderServices(searchInput.value);
-    document.getElementById("layanan").scrollIntoView({ behavior: "smooth" });
+    renderServices(searchInput ? searchInput.value : "");
+    const layananEl = document.getElementById("layanan");
+    if (layananEl) layananEl.scrollIntoView({ behavior: "smooth" });
   });
 });
 
@@ -275,19 +293,23 @@ document.querySelectorAll("#faq-topic-chips .chip").forEach((chip) => {
     document.querySelectorAll("#faq-topic-chips .chip").forEach((c) => c.classList.remove("active"));
     chip.classList.add("active");
     activeFaqTopic = chip.dataset.faqTopic;
-    renderFaq(searchInput.value);
+    renderFaq(searchInput ? searchInput.value : "");
   });
 });
 
-searchInput.addEventListener("input", (e) => {
-  renderServices(e.target.value);
-  renderFaq(e.target.value);
-});
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    renderServices(e.target.value);
+    renderFaq(e.target.value);
+  });
+}
 
-document.getElementById("search-btn").addEventListener("click", () => {
-  renderServices(searchInput.value);
-  renderFaq(searchInput.value);
-  document.getElementById("layanan").scrollIntoView({ behavior: "smooth" });
+onClick("search-btn", () => {
+  const keyword = searchInput ? searchInput.value : "";
+  renderServices(keyword);
+  renderFaq(keyword);
+  const layananEl = document.getElementById("layanan");
+  if (layananEl) layananEl.scrollIntoView({ behavior: "smooth" });
 });
 
 // Drawer / Assistant Logic
@@ -295,16 +317,19 @@ const drawer = document.getElementById("chat-drawer");
 const chatMessages = document.getElementById("chat-messages");
 
 function openDrawer() {
+  if (!drawer) return;
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
 }
 
 function closeDrawer() {
+  if (!drawer) return;
   drawer.classList.remove("open");
   drawer.setAttribute("aria-hidden", "true");
 }
 
 function appendChat(text, sender = "bot") {
+  if (!chatMessages) return;
   const div = document.createElement("div");
   div.className = `chat-msg ${sender}`;
   div.textContent = text;
@@ -350,10 +375,10 @@ async function replyBot(question) {
 async function handleUserQuestion(question) {
   appendChat(question, "user");
   appendChat("Sedang mengetik jawaban...", "bot");
-  const loadingBubble = chatMessages.lastElementChild;
+  const loadingBubble = chatMessages ? chatMessages.lastElementChild : null;
 
   const answer = await replyBot(question);
-  if (loadingBubble) {
+  if (loadingBubble && chatMessages) {
     loadingBubble.textContent = answer;
     chatMessages.scrollTop = chatMessages.scrollHeight;
   } else {
@@ -361,18 +386,19 @@ async function handleUserQuestion(question) {
   }
 }
 
-document.getElementById("fab-chat-btn").addEventListener("click", () => {
-  drawer.classList.toggle("open");
+onClick("fab-chat-btn", () => {
+  if (drawer) drawer.classList.toggle("open");
 });
-document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
-document.getElementById("open-hotline-btn").addEventListener("click", openDrawer);
-document.getElementById("hero-assistant-btn").addEventListener("click", openDrawer);
-document.getElementById("open-hotline-from-guide").addEventListener("click", openDrawer);
-document.getElementById("footer-hotline-btn").addEventListener("click", openDrawer);
+onClick("close-drawer-btn", closeDrawer);
+onClick("open-hotline-btn", openDrawer);
+onClick("hero-assistant-btn", openDrawer);
+onClick("open-hotline-from-guide", openDrawer);
+onClick("footer-hotline-btn", openDrawer);
 
 ["open-guide-btn", "footer-guide-btn"].forEach((id) => {
-  document.getElementById(id).addEventListener("click", () => {
-    document.getElementById("faq").scrollIntoView({ behavior: "smooth" });
+  onClick(id, () => {
+    const faqEl = document.getElementById("faq");
+    if (faqEl) faqEl.scrollIntoView({ behavior: "smooth" });
   });
 });
 
@@ -382,14 +408,17 @@ document.querySelectorAll(".reply-chip").forEach((chip) => {
   });
 });
 
-document.getElementById("chat-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const input = document.getElementById("chat-input");
-  const val = input.value.trim();
-  if (!val) return;
-  input.value = "";
-  await handleUserQuestion(val);
-});
+const chatForm = document.getElementById("chat-form");
+if (chatForm) {
+  chatForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = document.getElementById("chat-input");
+    const val = input ? input.value.trim() : "";
+    if (!val) return;
+    input.value = "";
+    await handleUserQuestion(val);
+  });
+}
 
 // Init
 renderServices();
