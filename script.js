@@ -69,24 +69,34 @@ const calendarData = {
 
 const faqData = [
   {
-    topic: "IPK & SSCASN",
-    q: "Bagaimana jika IPK di SSCASN/PDDikti berbeda dengan Transkrip Nilai?",
-    a: "Silakan isi nilai IPK secara manual sesuai Transkrip Nilai resmi universitas, serta siapkan bukti pendukung (screenshot SSCASN/PDDikti, transkrip, dan konfirmasi riwayat pengulangan/cuci nilai bila diminta) untuk penerbitan Surat Keterangan keabsahan Transkrip Nilai."
+    topic: "Dokkel",
+    q: "Berapa lama estimasi proses Dokkel / legalisir dan apakah bisa diambil di luar jadwal prodi?",
+    a: "Estimasi pengerjaan Dokkel/legalisir maksimal 15 hari kerja (tidak termasuk akhir pekan, hari libur nasional, dan cuti bersama). Pengambilan tidak bisa lebih awal dari jadwal prodi; pengambilan menyusul dilayani setelah seluruh jadwal reguler semua prodi selesai di Loket Dirdik (Gedung Rektorat Lantai 1, Senin–Jumat pukul 08.00–16.00 WIB) dengan membawa identitas asli (KTP/KTM/SIM). Batas penyimpanan maksimal 2 tahun."
   },
   {
     topic: "Dokkel",
-    q: "Berapa lama estimasi proses Dokkel atau legalisir dan bagaimana cara pengambilannya?",
-    a: "Estimasi pengerjaannya maksimal 15 hari kerja (tidak termasuk akhir pekan, libur nasional, dan cuti bersama). Pengambilan langsung membawa identitas asli, sedangkan pengambilan diwakilkan wajib membawa Surat Kuasa asli bermeterai Rp10.000 fisik/basah."
+    q: "Bagaimana syarat pengambilan dokumen jika diwakilkan, dan apakah tersedia softfile / scan?",
+    a: "Pengambilan yang diwakilkan wajib membawa Surat Kuasa asli bermeterai Rp10.000 fisik/basah (bukan scan maupun e-materai) dengan tanda tangan basah pemberi dan penerima kuasa (format di bit.ly/dokumensuratkuasa), fotokopi identitas kedua pihak, serta identitas asli penerima kuasa. Untuk layanan reguler, kami tidak menyediakan pengiriman softfile/scan."
   },
   {
-    topic: "Kalender",
-    q: "Kapan jadwal UAS dan bagaimana aturan libur akhir tahun?",
-    a: "Jadwal UAS berlangsung pada 11–22 Januari 2027. Untuk periode akhir tahun, tidak ada libur 11 hari berturut-turut: 24 Des (cuti bersama), 25 Des & 1 Jan (libur nasional), serta 28–31 Des (dialihkan/daring; praktikum/studio/bengkel yang sulit daring tetap luring di jadwal lain)."
+    topic: "Dokkel",
+    q: "Bagaimana jika dokumen kelulusan asli hilang atau butuh segera untuk keperluan mendesak?",
+    a: "Dokumen asli tidak dapat dicetak ulang secara instan; kasus kehilangan memerlukan surat keterangan kepolisian serta koordinasi dengan pihak terkait/LLDIKTI (dan dapat mempertimbangkan pengajuan dokumen resmi versi Bahasa Inggris melalui Helpdesk sesuai kebutuhan). Untuk permohonan percepatan/diskresi, pemrosesan diupayakan namun kepastian waktunya bergantung pada alur verifikasi dan tanda tangan pimpinan."
   },
   {
     topic: "IPK & SSCASN",
-    q: "Bagaimana cara mengajukan surat perkiraan lulus normal (expected graduation date)?",
-    a: "Masa studi normal program sarjana adalah 8 semester. Untuk pembuatan surat keterangan perkiraan lulus normal, silakan koordinasikan dengan Admin Fakultas terkait."
+    q: "Bagaimana jika IPK di SSCASN/PDDikti berbeda dengan Transkrip Nilai?",
+    a: "Silakan isi nilai IPK secara manual pada SSCASN sesuai Transkrip Nilai resmi universitas yang sah dan valid, serta siapkan bukti pendukung (screenshot SSCASN/PDDikti, pindaian transkrip, serta konfirmasi riwayat pengulangan/cuci nilai bila diminta) untuk penerbitan Surat Keterangan keabsahan Transkrip Nilai sebelum batas waktu pendaftaran berakhir."
+  },
+  {
+    topic: "Layanan & Jadwal",
+    q: "Bagaimana aturan verifikasi draf ijazah, pengajuan cuti, presensi sebelum KSM disetujui, dan masa studi?",
+    a: "Jika sudah terlanjur TTD draf ijazah tanpa centang atau draf tidak lagi tampil karena sudah terkonfirmasi, data yang terkonfirmasi aman selama sudah dicek benar (atau menunggu jadwal verifikasi susulan bila terlewat). Pengajuan cuti dikoordinasikan melalui Admin Prodi; presensi sebelum KSM disetujui tercatat 'Kosong' dan tidak memotong persentase kehadiran setelah KSM disetujui. Masa studi normal S1 adalah 8 semester (maksimal 16 semester / 8 tahun), dan surat perkiraan lulus normal dikoordinasikan ke Admin Fakultas."
+  },
+  {
+    topic: "Layanan & Jadwal",
+    q: "Kapan jadwal UAS, bagaimana aturan libur Nataru, dan apa yang perlu disertakan saat chat Hotline?",
+    a: "Jadwal UAS adalah 11–22 Januari 2027 (pantau detail di SIUP). Untuk Nataru, tidak ada libur 11 hari berturut-turut: 24 Des cuti bersama, 25 Des & 1 Jan libur nasional, dan 28–31 Des dialihkan/daring (praktikum/studio/bengkel yang sulit daring tetap luring di jadwal lain). Saat menghubungi Hotline, sertakan Nama lengkap, NIM, Program Studi, serta bukti pendukung bila ada."
   }
 ];
 
