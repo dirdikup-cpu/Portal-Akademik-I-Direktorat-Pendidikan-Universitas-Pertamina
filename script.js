@@ -6,7 +6,7 @@ const servicesData = [
     sla: "Maks. 15 Hari Kerja",
     summary: "Pengajuan dokumen kelulusan, versi Bahasa Inggris, dan legalisir sesuai prosedur.",
     steps: [
-      "Ajukan permohonan melalui kanal resmi dan pastikan administrasi/pembayaran terkonfirmasi.",
+      "Ajukan permohonan melalui kanal resmi (https://helpdesk.universitaspertamina.ac.id/) dan pastikan administrasi/pembayaran terkonfirmasi.",
       "Estimasi pengerjaan maksimal 15 hari kerja (tidak termasuk akhir pekan, libur nasional, dan cuti bersama).",
       "Pengambilan langsung wajib membawa identitas asli (KTP/KTM/SIM); jika diwakilkan wajib membawa Surat Kuasa asli bermeterai Rp10.000 fisik/basah."
     ]
