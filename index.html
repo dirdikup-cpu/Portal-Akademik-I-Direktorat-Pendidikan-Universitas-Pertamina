@@ -18,6 +18,7 @@
             'pure-white': '#FFFFFF',
             'urban-charcoal': '#1E293B',
             'neutral-40': '#475569',
+            'neutral-80': '#CBD5E1',
             'antique-blue': '#1D4ED8',
             'on-antique-blue': '#FFFFFF',
             'primary-80': '#93C5FD',
@@ -31,8 +32,22 @@
             'amber-sun': '#D97706',
             'amber-soft': '#FEF3C7',
           },
-          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
-          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '64px', 'page-margin': '24px' },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '24px',
+          },
           fontFamily: {
             'display': ['"Poppins"', 'sans-serif'],
             'headline': ['"Poppins"', 'sans-serif'],
@@ -55,6 +70,14 @@
             'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
             'metric-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '600' }],
           },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '220ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
         },
       },
     };
@@ -62,62 +85,103 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
     .bento-ambient-canvas {
       background-color: #F3F7FC;
       background-image:
         radial-gradient(ellipse 65% 45% at 8% 6%, rgba(29, 78, 216, 0.22) 0%, transparent 65%),
         radial-gradient(ellipse 55% 40% at 92% 14%, rgba(5, 150, 105, 0.18) 0%, transparent 60%),
         radial-gradient(ellipse 50% 38% at 84% 55%, rgba(225, 29, 72, 0.14) 0%, transparent 62%),
-        radial-gradient(ellipse 60% 45% at 15% 80%, rgba(217, 119, 6, 0.14) 0%, transparent 65%);
+        radial-gradient(ellipse 60% 45% at 15% 80%, rgba(217, 119, 6, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 35% at 62% 92%, rgba(29, 78, 216, 0.16) 0%, transparent 60%);
     }
-    .glass-nav { background-color: rgba(255, 255, 255, 0.76); backdrop-filter: blur(24px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 12px 32px -10px rgba(29, 78, 216, 0.16); }
-    .glass-panel { background-color: rgba(255, 255, 255, 0.72); backdrop-filter: blur(22px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.88); box-shadow: 0 14px 36px -14px rgba(29, 78, 216, 0.15); }
+    .ambient-orb-blue { background: radial-gradient(circle, rgba(29, 78, 216, 0.26) 0%, rgba(29, 78, 216, 0) 70%); filter: blur(48px); }
+    .ambient-orb-olive { background: radial-gradient(circle, rgba(5, 150, 105, 0.22) 0%, rgba(5, 150, 105, 0) 70%); filter: blur(48px); }
+    .ambient-orb-red { background: radial-gradient(circle, rgba(225, 29, 72, 0.18) 0%, rgba(225, 29, 72, 0) 70%); filter: blur(52px); }
+
+    .glass-nav {
+      background-color: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px -10px rgba(29, 78, 216, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .glass-panel {
+      background-color: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 14px 36px -14px rgba(29, 78, 216, 0.15), 0 4px 12px -4px rgba(30, 41, 59, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
     .glass-panel:hover { background-color: rgba(255, 255, 255, 0.86); }
-    .glass-search { background-color: rgba(255, 255, 255, 0.94); backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.28); }
+    .glass-search {
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.28);
+    }
     .bento-tile { border-radius: 20px; }
-    .bento-deep-blue { background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 55%, #0284C7 100%); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 22px 48px -14px rgba(29, 78, 216, 0.45); }
+    .bento-deep-blue {
+      background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 55%, #0284C7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 22px 48px -14px rgba(29, 78, 216, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
   </style>
 </head>
 <body class="bento-ambient-canvas text-urban-charcoal antialiased relative overflow-x-hidden">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="ambient-orb-blue absolute -top-24 -left-24 w-96 h-96 rounded-full"></div>
+    <div class="ambient-orb-olive absolute top-40 -right-24 w-96 h-96 rounded-full"></div>
+    <div class="ambient-orb-red absolute top-1/2 left-1/3 w-80 h-80 rounded-full"></div>
+  </div>
+
   <div class="min-h-screen flex flex-col relative z-10">
     <!-- 1. Top Navigation Bar -->
     <header class="sticky top-0 z-30 pt-gutter-md px-4 sm:px-page-margin">
       <div class="max-w-6xl mx-auto glass-nav bento-tile px-4 sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-3">
-        <a href="index.html" aria-current="page" class="flex items-center gap-gutter-sm min-w-0">
-          <span class="w-3 h-3 rounded-sm bg-heritage-red shrink-0"></span>
+        <a href="#beranda" class="flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-blue rounded-sm">
+          <span class="w-3 h-3 rounded-sm bg-heritage-red shrink-0" aria-hidden="true"></span>
           <span class="font-headline text-sm sm:text-title-md text-urban-charcoal truncate">Direktorat Pendidikan — Portal Akademik</span>
         </a>
 
         <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
-          <a href="index.html" aria-current="page" class="font-label text-label-lg text-antique-blue border-b-2 border-antique-blue pb-0.5">Beranda</a>
-          <a href="dokkel-legalisir.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Dokkel &amp; Legalisir</a>
-          <a href="kalender-uas.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Kalender &amp; UAS</a>
-          <a href="validasi-ipk.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Validasi IPK</a>
-          <a href="loket-rujukan.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Loket &amp; Rujukan</a>
+          <a href="#jelajahi-layanan" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue transition-colors">Layanan</a>
+          <a href="#kalender-akademik" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue transition-colors">Kalender</a>
+          <a href="#faq-section" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue transition-colors">FAQ</a>
+          <a href="#footer-bantuan" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue transition-colors">Rujukan Unit</a>
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" data-open-hotline class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-gutter-md py-2 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors shadow-sm">
-            <span class="material-symbols-outlined text-base">support_agent</span>
+          <button type="button" data-open-hotline class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-gutter-md py-2 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-blue transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">support_agent</span>
             <span class="font-label text-xs sm:text-label-lg whitespace-nowrap">Hotline / Bantuan</span>
           </button>
 
-          <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-panel" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80">
-            <span class="material-symbols-outlined text-title-md">menu</span>
+          <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-panel" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80 hover:bg-canvas-cream-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-blue transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
           </button>
         </div>
       </div>
 
+      <!-- Mobile Navigation Drawer -->
       <div id="mobile-nav-panel" class="hidden lg:hidden max-w-6xl mx-auto mt-gutter-sm glass-panel bento-tile px-gutter-lg py-gutter-md">
         <nav aria-label="Navigasi Mobile" class="flex flex-col gap-2">
-          <a href="index.html" aria-current="page" class="font-label text-label-lg text-antique-blue py-1">Beranda</a>
-          <a href="dokkel-legalisir.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Dokkel &amp; Legalisir</a>
-          <a href="kalender-uas.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Kalender &amp; UAS</a>
-          <a href="validasi-ipk.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Validasi IPK</a>
-          <a href="loket-rujukan.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Loket &amp; Rujukan</a>
+          <a href="#jelajahi-layanan" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1.5">Layanan</a>
+          <a href="#kalender-akademik" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1.5">Kalender</a>
+          <a href="#faq-section" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1.5">FAQ</a>
+          <a href="#footer-bantuan" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1.5">Rujukan Unit</a>
           <button type="button" data-open-hotline class="mt-1 w-full inline-flex items-center justify-center gap-2 px-gutter-md py-2.5 rounded-full bg-heritage-red text-on-heritage-red font-label text-label-lg">
-            <span class="material-symbols-outlined text-base">support_agent</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">support_agent</span>
             <span>Buka Info Hotline &amp; Bantuan</span>
           </button>
         </nav>
@@ -130,7 +194,7 @@
         <div class="flex flex-col gap-gutter-lg">
           <div class="text-on-antique-blue bento-tile bento-deep-blue p-6 sm:p-gutter-xl lg:p-section flex flex-col items-start gap-gutter-lg">
             <span role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-pure-white text-urban-charcoal shadow-sm">
-              <span class="w-2.5 h-2.5 rounded-full bg-olive-grove shrink-0"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-olive-grove shrink-0" aria-hidden="true"></span>
               <span class="font-label text-label-sm font-semibold">PUSAT LAYANAN AKADEMIK</span>
             </span>
 
@@ -143,10 +207,10 @@
             <form id="portal-search-form" class="w-full max-w-2xl pt-gutter-xs" role="search">
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm glass-search rounded-lg p-1.5">
                 <div class="flex items-center gap-gutter-sm flex-1 px-2">
-                  <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0">search</span>
+                  <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0" aria-hidden="true">search</span>
                   <input id="portal-search-input" type="search" aria-label="Cari layanan akademik" placeholder="Cari info legalisir, jadwal UAS, cuti, PDDikti..." class="w-full border-0 bg-transparent text-urban-charcoal placeholder:text-neutral-40 font-body text-body-md focus:ring-0">
                 </div>
-                <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-2.5 rounded bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors shrink-0">
+                <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-2.5 rounded bg-heritage-red text-on-heritage-red hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-blue transition-colors shrink-0">
                   <span class="font-label text-label-lg">Cari</span>
                 </button>
               </div>
@@ -155,45 +219,45 @@
 
           <!-- 4 Quick Category Bento Tiles -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-            <a href="dokkel-legalisir.html" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-antique-blue transition-colors">
+            <button type="button" data-quick-filter="Dokumen Kelulusan" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-antique-blue transition-colors">
               <div class="flex items-center gap-gutter-md">
-                <span class="w-10 h-10 rounded-full bg-primary-95 border border-primary-80 flex items-center justify-center shrink-0 text-antique-blue">
+                <span class="w-10 h-10 rounded-full bg-primary-95 border border-primary-80 flex items-center justify-center shrink-0 text-antique-blue" aria-hidden="true">
                   <span class="material-symbols-outlined text-title-md">verified</span>
                 </span>
                 <span class="font-title text-title-md text-urban-charcoal">Dokumen Kelulusan</span>
               </div>
-              <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0">arrow_forward</span>
-            </a>
+              <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0" aria-hidden="true">arrow_forward</span>
+            </button>
 
-            <a href="kalender-uas.html" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-heritage-red transition-colors">
+            <button type="button" data-quick-filter="Jadwal &amp; Ujian" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-heritage-red transition-colors">
               <div class="flex items-center gap-gutter-md">
-                <span class="w-10 h-10 rounded-full bg-secondary-95 border border-rose-200 flex items-center justify-center shrink-0 text-heritage-red">
+                <span class="w-10 h-10 rounded-full bg-secondary-95 border border-rose-200 flex items-center justify-center shrink-0 text-heritage-red" aria-hidden="true">
                   <span class="material-symbols-outlined text-title-md">event</span>
                 </span>
                 <span class="font-title text-title-md text-urban-charcoal">Jadwal &amp; Ujian</span>
               </div>
-              <span class="material-symbols-outlined text-title-md text-heritage-red shrink-0">arrow_forward</span>
-            </a>
+              <span class="material-symbols-outlined text-title-md text-heritage-red shrink-0" aria-hidden="true">arrow_forward</span>
+            </button>
 
-            <a href="validasi-ipk.html" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-amber-sun transition-colors">
+            <button type="button" data-quick-filter="Data &amp; PDDikti" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-amber-sun transition-colors">
               <div class="flex items-center gap-gutter-md">
-                <span class="w-10 h-10 rounded-full bg-amber-soft border border-amber-300 flex items-center justify-center shrink-0 text-amber-sun">
+                <span class="w-10 h-10 rounded-full bg-amber-soft border border-amber-300 flex items-center justify-center shrink-0 text-amber-sun" aria-hidden="true">
                   <span class="material-symbols-outlined text-title-md">fact_check</span>
                 </span>
                 <span class="font-title text-title-md text-urban-charcoal">Data &amp; PDDikti</span>
               </div>
-              <span class="material-symbols-outlined text-title-md text-amber-sun shrink-0">arrow_forward</span>
-            </a>
+              <span class="material-symbols-outlined text-title-md text-amber-sun shrink-0" aria-hidden="true">arrow_forward</span>
+            </button>
 
-            <a href="loket-rujukan.html" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-olive-grove transition-colors">
+            <button type="button" data-quick-filter="Cuti &amp; Administrasi" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-olive-grove transition-colors">
               <div class="flex items-center gap-gutter-md">
-                <span class="w-10 h-10 rounded-full bg-tertiary-99 border border-emerald-200 flex items-center justify-center shrink-0 text-olive-grove">
-                  <span class="material-symbols-outlined text-title-md">support_agent</span>
+                <span class="w-10 h-10 rounded-full bg-tertiary-99 border border-emerald-200 flex items-center justify-center shrink-0 text-olive-grove" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">school</span>
                 </span>
-                <span class="font-title text-title-md text-urban-charcoal">Loket &amp; Rujukan</span>
+                <span class="font-title text-title-md text-urban-charcoal">Cuti &amp; Administrasi</span>
               </div>
-              <span class="material-symbols-outlined text-title-md text-olive-grove shrink-0">arrow_forward</span>
-            </a>
+              <span class="material-symbols-outlined text-title-md text-olive-grove shrink-0" aria-hidden="true">arrow_forward</span>
+            </button>
           </div>
         </div>
       </section>
@@ -221,7 +285,7 @@
               <div class="flex flex-col gap-gutter-md">
                 <div class="flex items-center justify-between gap-2">
                   <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-tertiary-99 border border-emerald-300 text-tertiary-30">
-                    <span class="w-2 h-2 rounded-full bg-olive-grove"></span>
+                    <span class="w-2 h-2 rounded-full bg-olive-grove" aria-hidden="true"></span>
                     <span class="font-label text-label-sm font-semibold">Dokumen Kelulusan</span>
                   </span>
                   <span class="font-metric text-metric-sm text-antique-blue tabular-nums">Maks. 15 hari kerja</span>
@@ -233,7 +297,7 @@
                 </ul>
               </div>
               <div class="pt-gutter-md border-t border-canvas-cream-80">
-                <a href="dokkel-legalisir.html" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
+                <a href="#dokkel-legalisir" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
               </div>
             </article>
 
@@ -247,7 +311,7 @@
                 </ul>
               </div>
               <div class="pt-gutter-md border-t border-canvas-cream-80">
-                <a href="kalender-uas.html" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
+                <a href="#kalender-akademik" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
               </div>
             </article>
 
@@ -261,7 +325,7 @@
                 </ul>
               </div>
               <div class="pt-gutter-md border-t border-canvas-cream-80">
-                <a href="validasi-ipk.html" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
+                <a href="#faq-section" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
               </div>
             </article>
 
@@ -278,7 +342,7 @@
                 </ul>
               </div>
               <div class="pt-gutter-md border-t border-canvas-cream-80">
-                <a href="loket-rujukan.html" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat rujukan unit →</a>
+                <a href="#kalender-akademik" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
               </div>
             </article>
           </div>
@@ -357,7 +421,7 @@
                   <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 faq-icon">expand_less</span>
                 </button>
                 <div class="faq-answer pt-2">
-                  <p class="font-body text-body-md text-neutral-40">Isi nilai IPK secara manual sesuai Transkrip Nilai resmi yang sah dan siapkan bukti pendukung (NIM, transkrip, screenshot) apabila diperlukan surat keterangan keabsahan. Lihat <a href="validasi-ipk.html" class="text-antique-blue underline">halaman Validasi IPK</a>.</p>
+                  <p class="font-body text-body-md text-neutral-40">Isi nilai IPK secara manual sesuai Transkrip Nilai resmi yang sah dan siapkan bukti pendukung (NIM, transkrip, screenshot) apabila diperlukan surat keterangan keabsahan.</p>
                 </div>
               </div>
 
@@ -367,7 +431,7 @@
                   <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 faq-icon">expand_more</span>
                 </button>
                 <div class="faq-answer hidden pt-2">
-                  <p class="font-body text-body-md text-neutral-40">Estimasi maksimal 15 hari kerja di luar akhir pekan, libur nasional, dan cuti bersama. Pengambilan langsung wajib membawa identitas asli; jika diwakilkan wajib Surat Kuasa asli bermeterai Rp10.000 fisik/basah &amp; TTD basah. Lihat <a href="dokkel-legalisir.html" class="text-antique-blue underline">halaman Dokkel &amp; Legalisir</a>.</p>
+                  <p class="font-body text-body-md text-neutral-40">Estimasi maksimal 15 hari kerja di luar akhir pekan, libur nasional, dan cuti bersama. Pengambilan langsung wajib membawa identitas asli; jika diwakilkan wajib Surat Kuasa asli bermeterai Rp10.000 fisik/basah &amp; TTD basah.</p>
                 </div>
               </div>
 
@@ -377,7 +441,17 @@
                   <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 faq-icon">expand_more</span>
                 </button>
                 <div class="faq-answer hidden pt-2">
-                  <p class="font-body text-body-md text-neutral-40 tabular-nums">Ujian Akhir Semester dijadwalkan pada 11–22 Januari 2027. Pastikan presensi perkuliahan dan KSM telah sesuai sebelum ujian berlangsung. Lihat <a href="kalender-uas.html" class="text-antique-blue underline">halaman Kalender &amp; UAS</a>.</p>
+                  <p class="font-body text-body-md text-neutral-40 tabular-nums">Ujian Akhir Semester dijadwalkan pada 11–22 Januari 2027. Pastikan presensi perkuliahan dan KSM telah sesuai sebelum ujian berlangsung.</p>
+                </div>
+              </div>
+
+              <div class="py-gutter-md last:pb-0">
+                <button type="button" class="faq-trigger w-full flex items-center justify-between gap-gutter-md text-left" aria-expanded="false">
+                  <span class="font-title text-title-md text-urban-charcoal">Bagaimana ketentuan libur nasional, cuti bersama, dan batas masa studi S1?</span>
+                  <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 faq-icon">expand_more</span>
+                </button>
+                <div class="faq-answer hidden pt-2">
+                  <p class="font-body text-body-md text-neutral-40">Hari libur nasional dan cuti bersama mengikuti kalender resmi Universitas Pertamina dengan pengalihan jadwal kuliah/praktikum bila diperlukan. Batas masa studi S1 normal adalah 8 semester dan maksimum 16 semester (8 tahun).</p>
                 </div>
               </div>
             </div>
@@ -394,8 +468,8 @@
 
             <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-slate-700">
               <div class="flex items-center justify-between text-slate-300">
-                <span class="font-label text-label-sm">Hotline TIK</span>
-                <span class="font-metric text-metric-sm text-amber-soft tabular-nums">+62 815-1449-9919</span>
+                <span class="font-label text-label-sm">Unit Rujukan</span>
+                <span class="font-metric text-metric-sm text-amber-soft">SIUP • Helpdesk • TIK</span>
               </div>
               <button type="button" data-open-hotline class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors">
                 <span class="font-label text-label-lg">Buka Hotline &amp; Bantuan</span>
@@ -416,8 +490,8 @@
               <span class="w-3 h-3 rounded-sm bg-heritage-red shrink-0"></span>
               <span class="font-headline text-title-md text-urban-charcoal">Direktorat Pendidikan — Universitas Pertamina</span>
             </div>
-            <p class="font-body text-body-md text-neutral-40 tabular-nums">
-              Loket Dirdik: Gedung Rektorat Lt. 1 • Sen–Jum 08.00–16.00 WIB • Hotline TIK: +62 815-1449-9919 • WA Dirdik: [ISI_NOMOR_WA_DIRDIK]
+            <p class="font-body text-body-md text-neutral-40">
+              Loket layanan akademik • Gedung Rektorat Lt. 1 • Senin–Jumat 08.00–16.00 WIB (di luar libur nasional &amp; cuti bersama)
             </p>
           </div>
 
@@ -448,29 +522,27 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="p-3.5 rounded-xl bg-primary-95 border border-primary-80">
-          <p class="font-label text-label-sm text-antique-blue font-semibold">WA Hotline Dirdik</p>
-          <p class="font-title text-sm text-urban-charcoal mt-0.5 tabular-nums">[ISI_NOMOR_WA_DIRDIK]</p>
-          <p class="font-label text-xs text-neutral-40 mt-1">Chat WA saja (tanpa telepon) • Rektorat Lt. 1</p>
+          <p class="font-label text-label-sm text-antique-blue font-semibold">Lokasi Tatap Muka</p>
+          <p class="font-title text-sm text-urban-charcoal mt-0.5">Gedung Rektorat Lt. 1</p>
         </div>
         <div class="p-3.5 rounded-xl bg-tertiary-99 border border-emerald-200">
-          <p class="font-label text-label-sm text-tertiary-30 font-semibold">Hotline TIK (Sistem/SSO)</p>
-          <p class="font-title text-sm text-urban-charcoal mt-0.5 tabular-nums">+62 815-1449-9919</p>
-          <p class="font-label text-xs text-neutral-40 mt-1">Sen–Jum, 08.00–16.00 WIB (libur off)</p>
+          <p class="font-label text-label-sm text-tertiary-30 font-semibold">Jam Layanan</p>
+          <p class="font-title text-sm text-urban-charcoal mt-0.5 tabular-nums">Sen–Jum, 08.00–16.00 WIB</p>
         </div>
       </div>
 
       <div class="p-4 rounded-xl bg-canvas-cream border border-canvas-cream-80 flex flex-col gap-2">
-        <p class="font-label text-label-sm font-semibold text-urban-charcoal">Format Pesan &amp; Data Wajib:</p>
+        <p class="font-label text-label-sm font-semibold text-urban-charcoal">Data Wajib Saat Menghubungi Layanan:</p>
         <ul class="text-body-md text-neutral-40 space-y-1 list-disc list-inside">
           <li>Nama Lengkap, NIM, dan Program Studi</li>
-          <li>Pertanyaan/keluhan + bukti pendukung (transkrip/screenshot/identitas asli)</li>
+          <li>Bukti pendukung (transkrip / tangkapan layar / identitas asli)</li>
           <li>Rujukan unit: SIUP/Helpdesk, Admin Prodi/Fakultas, Kemahasiswaan, PMB, atau TIK</li>
         </ul>
       </div>
 
       <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-2">
         <button id="close-hotline-btn" type="button" class="px-4 py-2.5 rounded-full border border-canvas-cream-80 font-label text-label-lg text-urban-charcoal hover:bg-canvas-cream-95">Tutup</button>
-        <a href="loket-rujukan.html" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-antique-blue text-on-antique-blue font-label text-label-lg hover:bg-blue-800">Halaman Loket &amp; Rujukan</a>
+        <a href="#footer-bantuan" id="hotline-footer-link" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-antique-blue text-on-antique-blue font-label text-label-lg hover:bg-blue-800">Lihat Info Lokasi di Bawah</a>
       </div>
     </div>
   </div>
@@ -487,10 +559,12 @@
         });
       }
 
+      // Hotline modal logic
       var modal = document.getElementById('hotline-modal');
       var openBtns = document.querySelectorAll('[data-open-hotline]');
       var closeX = document.getElementById('close-hotline-modal');
       var closeBtn = document.getElementById('close-hotline-btn');
+      var footerLink = document.getElementById('hotline-footer-link');
 
       function openModal() {
         if (!modal) return;
@@ -506,6 +580,7 @@
       openBtns.forEach(function (btn) { btn.addEventListener('click', openModal); });
       if (closeX) closeX.addEventListener('click', closeModal);
       if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (footerLink) footerLink.addEventListener('click', closeModal);
       if (modal) {
         modal.addEventListener('click', function (e) {
           if (e.target === modal) closeModal();
@@ -515,8 +590,10 @@
         if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
       });
 
+      // Filter & search
       var pills = document.querySelectorAll('.filter-pill');
       var cards = document.querySelectorAll('[data-service-card]');
+      var quickFilters = document.querySelectorAll('[data-quick-filter]');
 
       function applyFilter(category) {
         pills.forEach(function (pill) {
@@ -537,6 +614,13 @@
 
       pills.forEach(function (pill) {
         pill.addEventListener('click', function () { applyFilter(pill.getAttribute('data-filter-pill')); });
+      });
+      quickFilters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-quick-filter'));
+          var target = document.getElementById('jelajahi-layanan');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
       });
 
       var searchForm = document.getElementById('portal-search-form');
@@ -562,6 +646,7 @@
         });
       }
 
+      // Calendar tabs
       var tabTanggal = document.getElementById('tab-tanggal');
       var tabLoket = document.getElementById('tab-loket');
       var panelTanggal = document.getElementById('panel-tanggal');
@@ -584,1199 +669,7 @@
         tabLoket.addEventListener('click', function () { switchCalTab('loket'); });
       }
 
-      document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
-        trigger.addEventListener('click', function () {
-          var expanded = trigger.getAttribute('aria-expanded') === 'true';
-          var answer = trigger.nextElementSibling;
-          var icon = trigger.querySelector('.faq-icon');
-          trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-          if (answer) answer.classList.toggle('hidden', expanded);
-          if (icon) icon.textContent = expanded ? 'expand_more' : 'expand_less';
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loket &amp; Rujukan Unit — Portal Akademik Direktorat Pendidikan Universitas Pertamina</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'canvas-cream': '#F3F7FC',
-            'canvas-cream-80': '#CBD5E1',
-            'canvas-cream-90': '#E2E8F0',
-            'canvas-cream-95': '#EAF1F8',
-            'pure-white': '#FFFFFF',
-            'urban-charcoal': '#1E293B',
-            'neutral-40': '#475569',
-            'antique-blue': '#1D4ED8',
-            'on-antique-blue': '#FFFFFF',
-            'primary-80': '#93C5FD',
-            'primary-95': '#EFF6FF',
-            'heritage-red': '#E11D48',
-            'on-heritage-red': '#FFFFFF',
-            'olive-grove': '#059669',
-            'tertiary-30': '#065F46',
-            'tertiary-99': '#ECFDF5',
-            'amber-sun': '#D97706',
-            'amber-soft': '#FEF3C7',
-          },
-          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
-          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '64px', 'page-margin': '24px' },
-          fontFamily: {
-            'display': ['"Poppins"', 'sans-serif'],
-            'headline': ['"Poppins"', 'sans-serif'],
-            'title': ['"Poppins"', 'sans-serif'],
-            'body': ['"Inter"', 'sans-serif'],
-            'label': ['"Inter"', 'sans-serif'],
-            'metric': ['"Poppins"', 'sans-serif'],
-          },
-          fontSize: {
-            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
-            'headline-lg-mobile': ['25px', { lineHeight: '33px', letterSpacing: '-0.3px', fontWeight: '700' }],
-            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
-            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
-            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
-            'metric-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '600' }],
-          },
-        },
-      },
-    };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    .bento-ambient-canvas {
-      background-color: #F3F7FC;
-      background-image:
-        radial-gradient(ellipse 65% 45% at 8% 6%, rgba(29, 78, 216, 0.22) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 40% at 92% 14%, rgba(5, 150, 105, 0.18) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 38% at 84% 55%, rgba(225, 29, 72, 0.14) 0%, transparent 62%);
-    }
-    .glass-nav { background-color: rgba(255, 255, 255, 0.78); backdrop-filter: blur(24px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.92); box-shadow: 0 12px 32px -10px rgba(29, 78, 216, 0.16); }
-    .glass-panel { background-color: rgba(255, 255, 255, 0.72); backdrop-filter: blur(22px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.88); box-shadow: 0 14px 36px -14px rgba(29, 78, 216, 0.15); }
-    .glass-panel:hover { background-color: rgba(255, 255, 255, 0.86); }
-    .glass-row { background-color: rgba(255, 255, 255, 0.74); backdrop-filter: blur(20px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.88); }
-    .glass-row:hover { background-color: rgba(255, 255, 255, 0.9); }
-    .bento-tile { border-radius: 20px; }
-    .bento-deep-blue { background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 55%, #0284C7 100%); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 22px 48px -14px rgba(29, 78, 216, 0.42); }
-  </style>
-</head>
-<body class="bento-ambient-canvas text-urban-charcoal antialiased relative overflow-x-hidden">
-  <div class="min-h-screen flex flex-col relative z-10">
-    <header class="sticky top-0 z-30 pt-gutter-md px-4 sm:px-page-margin">
-      <div class="max-w-6xl mx-auto glass-nav bento-tile px-4 sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-3">
-        <a href="index.html" class="flex items-center gap-gutter-sm min-w-0">
-          <span class="w-3 h-3 rounded-sm bg-heritage-red shrink-0"></span>
-          <span class="font-headline text-sm sm:text-title-md text-urban-charcoal truncate">Direktorat Pendidikan — Portal Akademik</span>
-        </a>
-
-        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
-          <a href="index.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Beranda</a>
-          <a href="dokkel-legalisir.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Dokkel &amp; Legalisir</a>
-          <a href="kalender-uas.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Kalender &amp; UAS</a>
-          <a href="validasi-ipk.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Validasi IPK</a>
-          <a href="loket-rujukan.html" aria-current="page" class="font-label text-label-lg text-antique-blue border-b-2 border-antique-blue pb-0.5">Loket &amp; Rujukan</a>
-        </nav>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <a href="#rujukan-unit-section" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-gutter-md py-2 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors">
-            <span class="material-symbols-outlined text-base">support_agent</span>
-            <span class="font-label text-xs sm:text-label-lg whitespace-nowrap">Hotline / Bantuan</span>
-          </a>
-          <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-panel" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80">
-            <span class="material-symbols-outlined text-title-md">menu</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="mobile-nav-panel" class="hidden lg:hidden max-w-6xl mx-auto mt-gutter-sm glass-panel bento-tile px-gutter-lg py-gutter-md">
-        <nav class="flex flex-col gap-2">
-          <a href="index.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Beranda</a>
-          <a href="dokkel-legalisir.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Dokkel &amp; Legalisir</a>
-          <a href="kalender-uas.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Kalender &amp; UAS</a>
-          <a href="validasi-ipk.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Validasi IPK</a>
-          <a href="loket-rujukan.html" aria-current="page" class="font-label text-label-lg text-antique-blue py-1">Loket &amp; Rujukan</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="loket-rujukan" class="flex-1">
-      <div class="max-w-6xl mx-auto px-4 sm:px-page-margin pt-gutter-lg">
-        <span class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-full glass-panel text-urban-charcoal font-label text-label-sm">
-          <a href="index.html" class="text-neutral-40 hover:text-antique-blue">Beranda</a>
-          <span class="text-neutral-40">/</span>
-          <span class="text-antique-blue font-semibold">Loket &amp; Rujukan Unit</span>
-        </span>
-      </div>
-
-      <section class="max-w-6xl mx-auto px-4 sm:px-page-margin pt-gutter-lg pb-section">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
-          <div class="md:col-span-12 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
-            <div class="flex flex-col items-start gap-gutter-md max-w-3xl">
-              <span class="inline-flex items-center gap-2 px-gutter-md py-1 rounded-full bg-primary-95 border border-primary-80 text-antique-blue font-label text-label-sm font-semibold">
-                <span class="w-2 h-2 rounded-full bg-olive-grove"></span>
-                Pusat Bantuan &amp; Rujukan
-              </span>
-              <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-urban-charcoal text-balance">Loket Dirdik, Rujukan Unit &amp; Asisten Informasi</h1>
-            </div>
-            <a href="#rujukan-unit-section" class="inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors shrink-0 self-start md:self-auto">
-              <span class="font-label text-label-lg">Lihat Rujukan Unit</span>
-              <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
-            </a>
-          </div>
-
-          <article class="md:col-span-4 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg border-t-4 border-t-antique-blue">
-            <header class="flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-primary-95 border border-primary-80 font-label text-label-sm font-semibold text-antique-blue">Lokasi Loket</span>
-                <span class="material-symbols-outlined text-title-md text-antique-blue">location_on</span>
-              </div>
-              <h2 class="font-headline text-headline-sm text-urban-charcoal">Gedung Rektorat Lt. 1 • Lokasi Loket</h2>
-              <p class="font-body text-body-md text-neutral-40">Layanan tatap muka Loket Direktorat Pendidikan (Dirdik) Universitas Pertamina (juga rujukan kunjungan langsung bila ada keperluan mendesak).</p>
-            </header>
-            <div class="pt-gutter-md border-t border-canvas-cream-80">
-              <span class="font-label text-label-sm font-semibold text-antique-blue">Layanan Tatap Muka</span>
-            </div>
-          </article>
-
-          <article class="md:col-span-4 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg border-t-4 border-t-olive-grove">
-            <header class="flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-99 border border-emerald-300 text-tertiary-30 font-label text-label-sm font-semibold">
-                  <span class="w-2 h-2 rounded-full bg-olive-grove"></span>Jam Layanan
-                </span>
-                <span class="material-symbols-outlined text-title-md text-olive-grove">schedule</span>
-              </div>
-              <h2 class="font-headline text-headline-sm text-urban-charcoal tabular-nums">Senin–Jumat, 08.00–16.00 WIB • Jam Layanan</h2>
-              <p class="font-body text-body-md text-neutral-40">Buka pada hari kerja di luar hari libur nasional dan cuti bersama. Hotline Akademik melayani chat WhatsApp (tanpa panggilan telepon).</p>
-            </header>
-            <div class="pt-gutter-md border-t border-canvas-cream-80">
-              <span class="font-metric text-metric-sm text-tertiary-30 tabular-nums">WIB (UTC+7)</span>
-            </div>
-          </article>
-
-          <article class="text-on-antique-blue bento-tile bento-deep-blue p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-            <header class="flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-amber-soft text-amber-sun font-label text-label-sm font-semibold">Nomor Hotline</span>
-                <span class="material-symbols-outlined text-title-md text-on-antique-blue">call</span>
-              </div>
-              <h2 class="font-headline text-headline-sm text-on-antique-blue tabular-nums">WA Dirdik &amp; TIK</h2>
-              <p class="font-body text-body-md text-primary-95 tabular-nums">
-                WA Dirdik: <strong>[ISI_NOMOR_WA_DIRDIK]</strong><br>
-                Hotline TIK: <strong>+62 815-1449-9919</strong>
-              </p>
-            </header>
-            <div class="pt-gutter-md border-t border-primary-80">
-              <span class="font-label text-label-sm text-primary-95">Sertakan Nama, NIM &amp; Prodi</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="rujukan-unit-section" class="max-w-6xl mx-auto px-4 sm:px-page-margin pb-section">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-          <div class="lg:col-span-5 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-            <div class="flex flex-col items-start gap-gutter-md">
-              <span class="px-gutter-md py-1 rounded-full bg-amber-soft border border-amber-300 text-amber-sun font-label text-label-sm font-semibold">Asisten Informasi</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-urban-charcoal">Asisten Tanya-Jawab Ketentuan DPK</h2>
-            </div>
-
-            <div class="bg-pure-white border border-canvas-cream-80 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-              <div class="flex flex-col divide-y divide-canvas-cream-90">
-                <div class="pb-2">
-                  <button type="button" class="qa-trigger w-full flex items-center justify-between gap-2 text-left" aria-expanded="true">
-                    <span class="font-title text-title-md text-urban-charcoal">Estimasi pengerjaan Dokkel/legalisir berapa hari kerja?</span>
-                    <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 qa-icon">expand_less</span>
-                  </button>
-                  <p class="qa-answer pt-1 font-body text-body-md text-neutral-40">Maksimal 15 hari kerja di luar akhir pekan, libur nasional, dan cuti bersama. Rincian lengkap di <a href="dokkel-legalisir.html" class="text-antique-blue underline">Dokkel &amp; Legalisir</a>.</p>
-                </div>
-                <div class="py-2">
-                  <button type="button" class="qa-trigger w-full flex items-center justify-between gap-2 text-left" aria-expanded="false">
-                    <span class="font-title text-title-md text-urban-charcoal">Syarat pengambilan Dokkel diwakilkan</span>
-                    <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 qa-icon">expand_more</span>
-                  </button>
-                  <p class="qa-answer hidden pt-1 font-body text-body-md text-neutral-40 tabular-nums">Surat Kuasa asli bermeterai Rp10.000 fisik/basah &amp; TTD basah (bit.ly/dokumensuratkuasa), fotokopi identitas kedua pihak, serta identitas asli penerima kuasa.</p>
-                </div>
-                <div class="pt-2">
-                  <button type="button" class="qa-trigger w-full flex items-center justify-between gap-2 text-left" aria-expanded="false">
-                    <span class="font-title text-title-md text-urban-charcoal">IPK di SSCASN berbeda dengan transkrip</span>
-                    <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 qa-icon">expand_more</span>
-                  </button>
-                  <p class="qa-answer hidden pt-1 font-body text-body-md text-neutral-40">Isi manual sesuai Transkrip Nilai resmi yang sah dan siapkan NIM, transkrip, serta screenshot. Rincian di <a href="validasi-ipk.html" class="text-antique-blue underline">Validasi IPK</a>.</p>
-                </div>
-              </div>
-              <p class="pt-2 border-t border-canvas-cream-90 font-label text-label-sm text-neutral-40">
-                Seluruh jawaban mengacu pada ketentuan resmi DPK tanpa menetapkan kebijakan atau keputusan administratif di luar aturan yang berlaku.
-              </p>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7">
-            <ul class="flex flex-col gap-gutter-md h-full justify-between">
-              <li class="glass-row bento-tile flex items-center justify-between gap-gutter-md p-gutter-lg border-l-4 border-l-antique-blue">
-                <div class="flex items-start gap-gutter-md">
-                  <span class="w-10 h-10 rounded-full bg-primary-95 flex items-center justify-center shrink-0 text-antique-blue"><span class="material-symbols-outlined">support_agent</span></span>
-                  <div>
-                    <p class="font-title text-title-md text-urban-charcoal">Helpdesk &amp; SIUP</p>
-                    <p class="font-body text-body-md text-neutral-40">Pengajuan layanan daring, administrasi/pembayaran terkait, serta pemantauan jadwal kuliah &amp; UAS (<a href="kalender-uas.html" class="text-antique-blue underline">Kalender &amp; UAS</a>).</p>
-                  </div>
-                </div>
-                <a href="kalender-uas.html" class="font-title text-title-md text-antique-blue shrink-0">→</a>
-              </li>
-
-              <li class="glass-row bento-tile flex items-center justify-between gap-gutter-md p-gutter-lg border-l-4 border-l-amber-sun">
-                <div class="flex items-start gap-gutter-md">
-                  <span class="w-10 h-10 rounded-full bg-amber-soft flex items-center justify-center shrink-0 text-amber-sun"><span class="material-symbols-outlined">apartment</span></span>
-                  <div>
-                    <p class="font-title text-title-md text-urban-charcoal">Admin Program Studi &amp; Fakultas</p>
-                    <p class="font-body text-body-md text-neutral-40">Koordinasi cuti akademik, administrasi prodi, serta surat keterangan perkiraan lulus normal (Admin Fakultas).</p>
-                  </div>
-                </div>
-                <a href="kalender-uas.html" class="font-title text-title-md text-amber-sun shrink-0">→</a>
-              </li>
-
-              <li class="glass-row bento-tile flex items-center justify-between gap-gutter-md p-gutter-lg border-l-4 border-l-olive-grove">
-                <div class="flex items-start gap-gutter-md">
-                  <span class="w-10 h-10 rounded-full bg-tertiary-99 flex items-center justify-center shrink-0 text-olive-grove"><span class="material-symbols-outlined">hub</span></span>
-                  <div>
-                    <p class="font-title text-title-md text-urban-charcoal">Direktorat Kemahasiswaan, PMB &amp; TIK</p>
-                    <p class="font-body text-body-md text-neutral-40 tabular-nums">Kemahasiswaan/beasiswa, PMB, atau kendala sistem/SSO/SIUP/e-learning ke Hotline TIK <strong>+62 815-1449-9919</strong>.</p>
-                  </div>
-                </div>
-                <a href="index.html" class="font-title text-title-md text-olive-grove shrink-0">→</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer id="footer-bantuan" class="max-w-6xl w-full mx-auto px-4 sm:px-page-margin pb-gutter-xl">
-      <div class="glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-sm bg-heritage-red"></span>
-            <span class="font-headline text-title-md text-urban-charcoal">Direktorat Pendidikan — Universitas Pertamina</span>
-          </div>
-          <p class="font-body text-body-md text-neutral-40 mt-1 tabular-nums">Loket Dirdik: Gedung Rektorat Lt. 1 • Sen–Jum 08.00–16.00 WIB • WA Dirdik: [ISI_NOMOR_WA_DIRDIK] • Hotline TIK: +62 815-1449-9919</p>
-        </div>
-        <a href="index.html" class="inline-flex items-center justify-center gap-2 px-gutter-lg py-2.5 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 font-label text-label-lg self-start lg:self-auto shrink-0">
-          <span class="material-symbols-outlined text-base">home</span>
-          <span>Kembali ke Beranda</span>
-        </a>
-      </div>
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      var toggle = document.getElementById('mobile-menu-toggle');
-      var panel = document.getElementById('mobile-nav-panel');
-      if (toggle && panel) {
-        toggle.addEventListener('click', function () {
-          var isHidden = panel.classList.contains('hidden');
-          panel.classList.toggle('hidden', !isHidden);
-          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-        });
-      }
-      document.querySelectorAll('.qa-trigger').forEach(function (trigger) {
-        trigger.addEventListener('click', function () {
-          var expanded = trigger.getAttribute('aria-expanded') === 'true';
-          var answer = trigger.nextElementSibling;
-          var icon = trigger.querySelector('.qa-icon');
-          trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-          if (answer) answer.classList.toggle('hidden', expanded);
-          if (icon) icon.textContent = expanded ? 'expand_more' : 'expand_less';
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kalender Akademik &amp; UAS — Portal Akademik Direktorat Pendidikan Universitas Pertamina</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'canvas-cream': '#F3F7FC',
-            'canvas-cream-80': '#CBD5E1',
-            'canvas-cream-90': '#E2E8F0',
-            'canvas-cream-95': '#EAF1F8',
-            'pure-white': '#FFFFFF',
-            'urban-charcoal': '#1E293B',
-            'neutral-40': '#475569',
-            'antique-blue': '#1D4ED8',
-            'on-antique-blue': '#FFFFFF',
-            'primary-80': '#93C5FD',
-            'primary-95': '#EFF6FF',
-            'heritage-red': '#E11D48',
-            'on-heritage-red': '#FFFFFF',
-            'olive-grove': '#059669',
-            'tertiary-30': '#065F46',
-            'tertiary-99': '#ECFDF5',
-            'amber-sun': '#D97706',
-            'amber-soft': '#FEF3C7',
-          },
-          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
-          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '64px', 'page-margin': '24px' },
-          fontFamily: {
-            'display': ['"Poppins"', 'sans-serif'],
-            'headline': ['"Poppins"', 'sans-serif'],
-            'title': ['"Poppins"', 'sans-serif'],
-            'body': ['"Inter"', 'sans-serif'],
-            'label': ['"Inter"', 'sans-serif'],
-            'metric': ['"Poppins"', 'sans-serif'],
-          },
-          fontSize: {
-            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
-            'headline-lg-mobile': ['25px', { lineHeight: '33px', letterSpacing: '-0.3px', fontWeight: '700' }],
-            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
-            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
-            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
-            'metric-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '600' }],
-          },
-        },
-      },
-    };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    .bento-ambient-canvas {
-      background-color: #F3F7FC;
-      background-image:
-        radial-gradient(ellipse 65% 45% at 8% 6%, rgba(29, 78, 216, 0.22) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 40% at 92% 14%, rgba(5, 150, 105, 0.18) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 38% at 84% 55%, rgba(225, 29, 72, 0.14) 0%, transparent 62%);
-    }
-    .glass-nav { background-color: rgba(255, 255, 255, 0.78); backdrop-filter: blur(24px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.92); box-shadow: 0 12px 32px -10px rgba(29, 78, 216, 0.16); }
-    .glass-panel { background-color: rgba(255, 255, 255, 0.72); backdrop-filter: blur(22px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.88); box-shadow: 0 14px 36px -14px rgba(29, 78, 216, 0.15); }
-    .glass-panel:hover { background-color: rgba(255, 255, 255, 0.86); }
-    .glass-row { background-color: rgba(255, 255, 255, 0.74); backdrop-filter: blur(20px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.88); }
-    .glass-row:hover { background-color: rgba(255, 255, 255, 0.9); }
-    .bento-tile { border-radius: 20px; }
-    .bento-deep-blue { background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 55%, #0284C7 100%); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 22px 48px -14px rgba(29, 78, 216, 0.42); }
-  </style>
-</head>
-<body class="bento-ambient-canvas text-urban-charcoal antialiased relative overflow-x-hidden">
-  <div class="min-h-screen flex flex-col relative z-10">
-    <header class="sticky top-0 z-30 pt-gutter-md px-4 sm:px-page-margin">
-      <div class="max-w-6xl mx-auto glass-nav bento-tile px-4 sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-3">
-        <a href="index.html" class="flex items-center gap-gutter-sm min-w-0">
-          <span class="w-3 h-3 rounded-sm bg-heritage-red shrink-0"></span>
-          <span class="font-headline text-sm sm:text-title-md text-urban-charcoal truncate">Direktorat Pendidikan — Portal Akademik</span>
-        </a>
-
-        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
-          <a href="index.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Beranda</a>
-          <a href="dokkel-legalisir.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Dokkel &amp; Legalisir</a>
-          <a href="kalender-uas.html" aria-current="page" class="font-label text-label-lg text-antique-blue border-b-2 border-antique-blue pb-0.5">Kalender &amp; UAS</a>
-          <a href="validasi-ipk.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Validasi IPK</a>
-          <a href="loket-rujukan.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Loket &amp; Rujukan</a>
-        </nav>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <a href="loket-rujukan.html" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-gutter-md py-2 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors">
-            <span class="material-symbols-outlined text-base">support_agent</span>
-            <span class="font-label text-xs sm:text-label-lg whitespace-nowrap">Hotline / Bantuan</span>
-          </a>
-          <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-panel" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80">
-            <span class="material-symbols-outlined text-title-md">menu</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="mobile-nav-panel" class="hidden lg:hidden max-w-6xl mx-auto mt-gutter-sm glass-panel bento-tile px-gutter-lg py-gutter-md">
-        <nav class="flex flex-col gap-2">
-          <a href="index.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Beranda</a>
-          <a href="dokkel-legalisir.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Dokkel &amp; Legalisir</a>
-          <a href="kalender-uas.html" aria-current="page" class="font-label text-label-lg text-antique-blue py-1">Kalender &amp; UAS</a>
-          <a href="validasi-ipk.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Validasi IPK</a>
-          <a href="loket-rujukan.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Loket &amp; Rujukan</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="kalender-perkuliahan" class="flex-1">
-      <div class="max-w-6xl mx-auto px-4 sm:px-page-margin pt-gutter-lg">
-        <span class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-full glass-panel text-urban-charcoal font-label text-label-sm">
-          <a href="index.html" class="text-neutral-40 hover:text-antique-blue">Beranda</a>
-          <span class="text-neutral-40">/</span>
-          <span class="text-antique-blue font-semibold">Kalender Akademik &amp; UAS</span>
-        </span>
-      </div>
-
-      <section class="max-w-6xl mx-auto px-4 sm:px-page-margin pt-gutter-lg pb-section">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
-          <div class="md:col-span-6 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-            <div class="flex flex-col items-start gap-gutter-md">
-              <span class="inline-flex items-center gap-2 px-gutter-md py-1 rounded-full bg-tertiary-99 border border-emerald-300 text-tertiary-30 font-label text-label-sm font-semibold">
-                <span class="w-2 h-2 rounded-full bg-olive-grove"></span>Kalender &amp; Perkuliahan
-              </span>
-              <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-urban-charcoal text-balance">Jadwal UAS, Ketentuan Libur, Cuti &amp; Masa Studi</h1>
-              <p class="font-body text-body-lg text-neutral-40">Rujukan resmi jadwal Ujian Akhir Semester, penyesuaian hari libur nasional dan cuti bersama, serta aturan cuti akademik dan batas masa studi di Universitas Pertamina.</p>
-            </div>
-            <a href="#cuti-ksm" class="inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 self-start">
-              <span class="font-label text-label-lg">Lihat Aturan Cuti &amp; KSM</span>
-              <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
-            </a>
-          </div>
-
-          <article class="md:col-span-6 text-on-antique-blue bento-tile bento-deep-blue p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-            <header class="flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between">
-                <span class="w-11 h-11 rounded-full bg-pure-white flex items-center justify-center text-antique-blue"><span class="material-symbols-outlined">calendar_month</span></span>
-                <span class="px-gutter-md py-1 rounded-full bg-amber-soft text-amber-sun font-label text-label-sm font-semibold">SKB 3 Menteri</span>
-              </div>
-              <h2 class="font-headline text-headline-sm text-on-antique-blue">Libur &amp; Nataru</h2>
-              <p class="font-body text-body-md text-primary-95 tabular-nums">
-                Mengikuti SKB 3 Menteri, Kalender Akademik &amp; surat edaran; tidak ada libur 11 hari berturut-turut saat Nataru (24 Des cuti bersama, 25 Des &amp; 1 Jan libur nasional, 28–31 Des dialihkan/daring; praktikum/studio/bengkel yang sulit daring tetap luring di jadwal lain).
-              </p>
-            </header>
-            <div class="pt-gutter-md border-t border-primary-80 flex items-center justify-between">
-              <span class="font-label text-label-sm text-primary-95">Status Perkuliahan</span>
-              <span class="font-metric text-metric-sm text-amber-soft">Sesuai Surat Edaran</span>
-            </div>
-          </article>
-
-          <article class="md:col-span-6 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md border-t-4 border-t-heritage-red">
-            <header class="flex items-start justify-between gap-gutter-md">
-              <div class="flex flex-col gap-2">
-                <span class="inline-flex self-start px-gutter-md py-1 rounded-full bg-heritage-red text-on-heritage-red font-metric text-metric-sm tabular-nums">11–22 Jan 2027</span>
-                <h2 class="font-headline text-headline-sm text-urban-charcoal tabular-nums">11–22 Jan 2027 • Jadwal UAS</h2>
-                <p class="font-body text-body-md text-neutral-40">Pantau rincian jadwal per mata kuliah secara berkala di SIUP.</p>
-              </div>
-              <span class="w-10 h-10 rounded-full bg-secondary-95 flex items-center justify-center shrink-0 text-heritage-red"><span class="material-symbols-outlined">event</span></span>
-            </header>
-            <div class="pt-gutter-md border-t border-canvas-cream-80 flex items-center justify-between">
-              <span class="font-label text-label-sm text-neutral-40">Portal Jadwal</span>
-              <span class="font-metric text-metric-sm text-antique-blue">SIUP Universitas Pertamina</span>
-            </div>
-          </article>
-
-          <article class="md:col-span-6 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md border-t-4 border-t-olive-grove">
-            <header class="flex items-start justify-between gap-gutter-md">
-              <div class="flex flex-col gap-2">
-                <span class="inline-flex self-start px-gutter-md py-1 rounded-full bg-tertiary-99 border border-emerald-300 text-tertiary-30 font-metric text-metric-sm tabular-nums">8 / 16 Sem</span>
-                <h2 class="font-headline text-headline-sm text-urban-charcoal tabular-nums">8 / 16 Sem • Masa Studi S1</h2>
-                <p class="font-body text-body-md text-neutral-40">Masa studi normal 8 semester dan maksimal 16 semester (8 tahun) sesuai Peraturan Akademik.</p>
-              </div>
-              <span class="w-10 h-10 rounded-full bg-tertiary-99 flex items-center justify-center shrink-0 text-olive-grove"><span class="material-symbols-outlined">school</span></span>
-            </header>
-            <div class="pt-gutter-md border-t border-canvas-cream-80 flex items-center justify-between">
-              <span class="font-label text-label-sm text-neutral-40">Batas Normal / Maksimum</span>
-              <span class="font-metric text-metric-sm text-olive-grove tabular-nums">8 / 16 Semester</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="cuti-ksm" class="max-w-6xl mx-auto px-4 sm:px-page-margin pb-section">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-          <div class="lg:col-span-5 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-            <div class="flex flex-col items-start gap-gutter-md">
-              <span class="px-gutter-md py-1 rounded-full bg-primary-95 border border-primary-80 text-antique-blue font-label text-label-sm font-semibold">Administrasi &amp; Studi</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-urban-charcoal">Cuti, KSM &amp; Peninjauan Kasus</h2>
-            </div>
-            <div class="bg-amber-soft/70 border border-amber-300 rounded-lg p-gutter-lg flex flex-col gap-2">
-              <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pure-white text-amber-sun font-label text-label-sm font-semibold">Catatan Koordinasi</span>
-                <span class="material-symbols-outlined text-amber-sun">info</span>
-              </div>
-              <p class="font-body text-body-md text-urban-charcoal">
-                Peninjauan kebijakan khusus atau eskalasi lintas unit maupun ke LLDIKTI memerlukan koordinasi lebih lanjut tanpa estimasi waktu tetap di luar ketentuan resmi yang berlaku.
-              </p>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7">
-            <ul class="flex flex-col gap-gutter-md h-full justify-between">
-              <li class="glass-row bento-tile flex items-center justify-between gap-gutter-md p-gutter-lg border-l-4 border-l-antique-blue">
-                <div class="flex items-start gap-gutter-md">
-                  <span class="w-10 h-10 rounded-full bg-primary-95 flex items-center justify-center shrink-0 text-antique-blue"><span class="material-symbols-outlined">pause_circle</span></span>
-                  <div>
-                    <p class="font-title text-title-md text-urban-charcoal">Cuti Akademik &amp; Administrasi</p>
-                    <p class="font-body text-body-md text-neutral-40">Dikoordinasikan melalui Admin Prodi dengan mengikuti tenggat pengajuan dan ketentuan pembayaran/administrasi di SIUP.</p>
-                  </div>
-                </div>
-                <a href="loket-rujukan.html" class="font-title text-title-md text-antique-blue shrink-0">→</a>
-              </li>
-
-              <li class="glass-row bento-tile flex items-center justify-between gap-gutter-md p-gutter-lg border-l-4 border-l-olive-grove">
-                <div class="flex items-start gap-gutter-md">
-                  <span class="w-10 h-10 rounded-full bg-tertiary-99 flex items-center justify-center shrink-0 text-olive-grove"><span class="material-symbols-outlined">checklist</span></span>
-                  <div>
-                    <p class="font-title text-title-md text-urban-charcoal">Presensi Sebelum KSM Disetujui</p>
-                    <p class="font-body text-body-md text-neutral-40">Tercatat ‘Kosong’ dan tidak memotong persentase kehadiran setelah KSM disetujui.</p>
-                  </div>
-                </div>
-                <a href="validasi-ipk.html" class="font-title text-title-md text-olive-grove shrink-0">→</a>
-              </li>
-
-              <li class="glass-row bento-tile flex items-center justify-between gap-gutter-md p-gutter-lg border-l-4 border-l-amber-sun">
-                <div class="flex items-start gap-gutter-md">
-                  <span class="w-10 h-10 rounded-full bg-amber-soft flex items-center justify-center shrink-0 text-amber-sun"><span class="material-symbols-outlined">workspace_premium</span></span>
-                  <div>
-                    <p class="font-title text-title-md text-urban-charcoal">Surat Perkiraan Lulus Normal</p>
-                    <p class="font-body text-body-md text-neutral-40">Koordinasikan kebutuhan surat keterangan perkiraan lulus normal (expected graduation date) ke Admin Fakultas.</p>
-                  </div>
-                </div>
-                <a href="dokkel-legalisir.html" class="font-title text-title-md text-amber-sun shrink-0">→</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer id="footer-bantuan" class="max-w-6xl w-full mx-auto px-4 sm:px-page-margin pb-gutter-xl">
-      <div class="glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-sm bg-heritage-red"></span>
-            <span class="font-headline text-title-md text-urban-charcoal">Direktorat Pendidikan — Universitas Pertamina</span>
-          </div>
-          <p class="font-body text-body-md text-neutral-40 mt-1 tabular-nums">Loket Dirdik: Gedung Rektorat Lt. 1 • Sen–Jum 08.00–16.00 WIB • WA Dirdik: [ISI_NOMOR_WA_DIRDIK] • Hotline TIK: +62 815-1449-9919</p>
-        </div>
-        <a href="loket-rujukan.html" class="inline-flex items-center justify-center gap-2 px-gutter-lg py-2.5 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 font-label text-label-lg self-start lg:self-auto shrink-0">
-          <span class="material-symbols-outlined text-base">support_agent</span>
-          <span>Hotline / Bantuan</span>
-        </a>
-      </div>
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      var toggle = document.getElementById('mobile-menu-toggle');
-      var panel = document.getElementById('mobile-nav-panel');
-      if (toggle && panel) {
-        toggle.addEventListener('click', function () {
-          var isHidden = panel.classList.contains('hidden');
-          panel.classList.toggle('hidden', !isHidden);
-          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Akademik — Direktorat Pendidikan (Dirdik) Universitas Pertamina</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'canvas-cream': '#F3F7FC',
-            'canvas-cream-80': '#CBD5E1',
-            'canvas-cream-90': '#E2E8F0',
-            'canvas-cream-95': '#EAF1F8',
-            'pure-white': '#FFFFFF',
-            'urban-charcoal': '#1E293B',
-            'neutral-40': '#475569',
-            'antique-blue': '#1D4ED8',
-            'on-antique-blue': '#FFFFFF',
-            'primary-80': '#93C5FD',
-            'primary-95': '#EFF6FF',
-            'heritage-red': '#E11D48',
-            'on-heritage-red': '#FFFFFF',
-            'secondary-95': '#FFE4E6',
-            'olive-grove': '#059669',
-            'tertiary-30': '#065F46',
-            'tertiary-99': '#ECFDF5',
-            'amber-sun': '#D97706',
-            'amber-soft': '#FEF3C7',
-          },
-          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
-          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '64px', 'page-margin': '24px' },
-          fontFamily: {
-            'display': ['"Poppins"', 'sans-serif'],
-            'headline': ['"Poppins"', 'sans-serif'],
-            'title': ['"Poppins"', 'sans-serif'],
-            'body': ['"Inter"', 'sans-serif'],
-            'label': ['"Inter"', 'sans-serif'],
-            'metric': ['"Poppins"', 'sans-serif'],
-          },
-          fontSize: {
-            'display-lg': ['46px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
-            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
-            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
-            'headline-lg-mobile': ['25px', { lineHeight: '33px', letterSpacing: '-0.3px', fontWeight: '700' }],
-            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
-            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
-            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
-            'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
-            'metric-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '600' }],
-          },
-        },
-      },
-    };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    .bento-ambient-canvas {
-      background-color: #F3F7FC;
-      background-image:
-        radial-gradient(ellipse 65% 45% at 8% 6%, rgba(29, 78, 216, 0.22) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 40% at 92% 14%, rgba(5, 150, 105, 0.18) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 38% at 84% 55%, rgba(225, 29, 72, 0.14) 0%, transparent 62%),
-        radial-gradient(ellipse 60% 45% at 15% 80%, rgba(217, 119, 6, 0.14) 0%, transparent 65%);
-    }
-    .glass-nav { background-color: rgba(255, 255, 255, 0.76); backdrop-filter: blur(24px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 12px 32px -10px rgba(29, 78, 216, 0.16); }
-    .glass-panel { background-color: rgba(255, 255, 255, 0.72); backdrop-filter: blur(22px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.88); box-shadow: 0 14px 36px -14px rgba(29, 78, 216, 0.15); }
-    .glass-panel:hover { background-color: rgba(255, 255, 255, 0.86); }
-    .glass-search { background-color: rgba(255, 255, 255, 0.94); backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.28); }
-    .bento-tile { border-radius: 20px; }
-    .bento-deep-blue { background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 55%, #0284C7 100%); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 22px 48px -14px rgba(29, 78, 216, 0.45); }
-  </style>
-</head>
-<body class="bento-ambient-canvas text-urban-charcoal antialiased relative overflow-x-hidden">
-  <div class="min-h-screen flex flex-col relative z-10">
-    <!-- 1. Top Navigation Bar -->
-    <header class="sticky top-0 z-30 pt-gutter-md px-4 sm:px-page-margin">
-      <div class="max-w-6xl mx-auto glass-nav bento-tile px-4 sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-3">
-        <a href="index.html" aria-current="page" class="flex items-center gap-gutter-sm min-w-0">
-          <span class="w-3 h-3 rounded-sm bg-heritage-red shrink-0"></span>
-          <span class="font-headline text-sm sm:text-title-md text-urban-charcoal truncate">Direktorat Pendidikan — Portal Akademik</span>
-        </a>
-
-        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
-          <a href="index.html" aria-current="page" class="font-label text-label-lg text-antique-blue border-b-2 border-antique-blue pb-0.5">Beranda</a>
-          <a href="dokkel-legalisir.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Dokkel &amp; Legalisir</a>
-          <a href="kalender-uas.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Kalender &amp; UAS</a>
-          <a href="validasi-ipk.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Validasi IPK</a>
-          <a href="loket-rujukan.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Loket &amp; Rujukan</a>
-        </nav>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" data-open-hotline class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-gutter-md py-2 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors shadow-sm">
-            <span class="material-symbols-outlined text-base">support_agent</span>
-            <span class="font-label text-xs sm:text-label-lg whitespace-nowrap">Hotline / Bantuan</span>
-          </button>
-
-          <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-panel" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80">
-            <span class="material-symbols-outlined text-title-md">menu</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="mobile-nav-panel" class="hidden lg:hidden max-w-6xl mx-auto mt-gutter-sm glass-panel bento-tile px-gutter-lg py-gutter-md">
-        <nav aria-label="Navigasi Mobile" class="flex flex-col gap-2">
-          <a href="index.html" aria-current="page" class="font-label text-label-lg text-antique-blue py-1">Beranda</a>
-          <a href="dokkel-legalisir.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Dokkel &amp; Legalisir</a>
-          <a href="kalender-uas.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Kalender &amp; UAS</a>
-          <a href="validasi-ipk.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Validasi IPK</a>
-          <a href="loket-rujukan.html" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue py-1">Loket &amp; Rujukan</a>
-          <button type="button" data-open-hotline class="mt-1 w-full inline-flex items-center justify-center gap-2 px-gutter-md py-2.5 rounded-full bg-heritage-red text-on-heritage-red font-label text-label-lg">
-            <span class="material-symbols-outlined text-base">support_agent</span>
-            <span>Buka Info Hotline &amp; Bantuan</span>
-          </button>
-        </nav>
-      </div>
-    </header>
-
-    <main id="beranda" class="flex-1">
-      <!-- 2. Hero Bento Block -->
-      <section class="max-w-6xl mx-auto px-4 sm:px-page-margin pt-gutter-xl pb-section">
-        <div class="flex flex-col gap-gutter-lg">
-          <div class="text-on-antique-blue bento-tile bento-deep-blue p-6 sm:p-gutter-xl lg:p-section flex flex-col items-start gap-gutter-lg">
-            <span role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-pure-white text-urban-charcoal shadow-sm">
-              <span class="w-2.5 h-2.5 rounded-full bg-olive-grove shrink-0"></span>
-              <span class="font-label text-label-sm font-semibold">PUSAT LAYANAN AKADEMIK</span>
-            </span>
-
-            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-antique-blue text-balance">Urusan akademik, lebih mudah.</h1>
-
-            <p class="font-body text-body-lg text-primary-95 max-w-prose text-pretty">
-              Temukan informasi resmi legalisir dan dokumen kelulusan, jadwal UAS, pembaruan data PDDikti, serta ketentuan cuti kuliah di Universitas Pertamina.
-            </p>
-
-            <form id="portal-search-form" class="w-full max-w-2xl pt-gutter-xs" role="search">
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm glass-search rounded-lg p-1.5">
-                <div class="flex items-center gap-gutter-sm flex-1 px-2">
-                  <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0">search</span>
-                  <input id="portal-search-input" type="search" aria-label="Cari layanan akademik" placeholder="Cari info legalisir, jadwal UAS, cuti, PDDikti..." class="w-full border-0 bg-transparent text-urban-charcoal placeholder:text-neutral-40 font-body text-body-md focus:ring-0">
-                </div>
-                <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-2.5 rounded bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors shrink-0">
-                  <span class="font-label text-label-lg">Cari</span>
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <!-- 4 Quick Category Bento Tiles -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-            <a href="dokkel-legalisir.html" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-antique-blue transition-colors">
-              <div class="flex items-center gap-gutter-md">
-                <span class="w-10 h-10 rounded-full bg-primary-95 border border-primary-80 flex items-center justify-center shrink-0 text-antique-blue">
-                  <span class="material-symbols-outlined text-title-md">verified</span>
-                </span>
-                <span class="font-title text-title-md text-urban-charcoal">Dokumen Kelulusan</span>
-              </div>
-              <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0">arrow_forward</span>
-            </a>
-
-            <a href="kalender-uas.html" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-heritage-red transition-colors">
-              <div class="flex items-center gap-gutter-md">
-                <span class="w-10 h-10 rounded-full bg-secondary-95 border border-rose-200 flex items-center justify-center shrink-0 text-heritage-red">
-                  <span class="material-symbols-outlined text-title-md">event</span>
-                </span>
-                <span class="font-title text-title-md text-urban-charcoal">Jadwal &amp; Ujian</span>
-              </div>
-              <span class="material-symbols-outlined text-title-md text-heritage-red shrink-0">arrow_forward</span>
-            </a>
-
-            <a href="validasi-ipk.html" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-amber-sun transition-colors">
-              <div class="flex items-center gap-gutter-md">
-                <span class="w-10 h-10 rounded-full bg-amber-soft border border-amber-300 flex items-center justify-center shrink-0 text-amber-sun">
-                  <span class="material-symbols-outlined text-title-md">fact_check</span>
-                </span>
-                <span class="font-title text-title-md text-urban-charcoal">Data &amp; PDDikti</span>
-              </div>
-              <span class="material-symbols-outlined text-title-md text-amber-sun shrink-0">arrow_forward</span>
-            </a>
-
-            <a href="loket-rujukan.html" class="glass-panel bento-tile p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:border-olive-grove transition-colors">
-              <div class="flex items-center gap-gutter-md">
-                <span class="w-10 h-10 rounded-full bg-tertiary-99 border border-emerald-200 flex items-center justify-center shrink-0 text-olive-grove">
-                  <span class="material-symbols-outlined text-title-md">support_agent</span>
-                </span>
-                <span class="font-title text-title-md text-urban-charcoal">Loket &amp; Rujukan</span>
-              </div>
-              <span class="material-symbols-outlined text-title-md text-olive-grove shrink-0">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Jelajahi Layanan -->
-      <section id="jelajahi-layanan" class="max-w-6xl mx-auto px-4 sm:px-page-margin pb-section">
-        <div class="flex flex-col gap-gutter-lg">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <div class="flex flex-col gap-1">
-              <span class="font-label text-label-sm font-semibold text-antique-blue">DIREKTORI LAYANAN</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-urban-charcoal">Jelajahi layanan</h2>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori layanan">
-              <button type="button" data-filter-pill="Semua layanan" aria-pressed="true" class="filter-pill px-gutter-md py-1.5 rounded-full bg-antique-blue text-on-antique-blue border border-antique-blue font-label text-label-sm">Semua layanan</button>
-              <button type="button" data-filter-pill="Dokumen Kelulusan" aria-pressed="false" class="filter-pill px-gutter-md py-1.5 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80 hover:border-antique-blue font-label text-label-sm">Dokumen Kelulusan</button>
-              <button type="button" data-filter-pill="Jadwal &amp; Ujian" aria-pressed="false" class="filter-pill px-gutter-md py-1.5 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80 hover:border-heritage-red font-label text-label-sm">Jadwal &amp; Ujian</button>
-              <button type="button" data-filter-pill="Data &amp; PDDikti" aria-pressed="false" class="filter-pill px-gutter-md py-1.5 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80 hover:border-amber-sun font-label text-label-sm">Data &amp; PDDikti</button>
-              <button type="button" data-filter-pill="Cuti &amp; Administrasi" aria-pressed="false" class="filter-pill px-gutter-md py-1.5 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80 hover:border-olive-grove font-label text-label-sm">Cuti &amp; Administrasi</button>
-            </div>
-          </div>
-
-          <div id="service-cards-grid" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
-            <article data-service-card data-category="Dokumen Kelulusan" class="md:col-span-7 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-tertiary-99 border border-emerald-300 text-tertiary-30">
-                    <span class="w-2 h-2 rounded-full bg-olive-grove"></span>
-                    <span class="font-label text-label-sm font-semibold">Dokumen Kelulusan</span>
-                  </span>
-                  <span class="font-metric text-metric-sm text-antique-blue tabular-nums">Maks. 15 hari kerja</span>
-                </div>
-                <h3 class="font-headline text-headline-sm text-urban-charcoal">Legalisir, Ijazah &amp; Dokkel — Maks. 15 hari kerja</h3>
-                <ul class="flex flex-col gap-1.5 font-body text-body-md text-neutral-40">
-                  <li class="flex items-start gap-2"><span class="material-symbols-outlined text-body-lg text-olive-grove shrink-0 mt-0.5">check_circle</span><span>Bawa identitas asli (KTP/KTM/SIM) atau Surat Kuasa bermeterai Rp10.000 fisik/basah</span></li>
-                  <li class="flex items-start gap-2"><span class="material-symbols-outlined text-body-lg text-olive-grove shrink-0 mt-0.5">check_circle</span><span>Batas penyimpanan arsip Dokkel maksimal 2 tahun di DPK</span></li>
-                </ul>
-              </div>
-              <div class="pt-gutter-md border-t border-canvas-cream-80">
-                <a href="dokkel-legalisir.html" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
-              </div>
-            </article>
-
-            <article data-service-card data-category="Jadwal &amp; Ujian" class="md:col-span-5 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-md">
-                <span class="inline-flex self-start px-gutter-md py-1 rounded-full bg-secondary-95 border border-rose-200 text-heritage-red font-label text-label-sm font-semibold">Jadwal &amp; Ujian</span>
-                <h3 class="font-headline text-headline-sm text-urban-charcoal tabular-nums">Informasi Jadwal UAS — 11–22 Januari 2027</h3>
-                <ul class="flex flex-col gap-1.5 font-body text-body-md text-neutral-40">
-                  <li class="flex items-start gap-2"><span class="material-symbols-outlined text-body-lg text-heritage-red shrink-0 mt-0.5">check_circle</span><span>Ketentuan libur nasional, cuti bersama, dan pengalihan kuliah/praktikum</span></li>
-                  <li class="flex items-start gap-2"><span class="material-symbols-outlined text-body-lg text-heritage-red shrink-0 mt-0.5">check_circle</span><span>Verifikasi presensi dan Kartu Studi Mahasiswa (KSM)</span></li>
-                </ul>
-              </div>
-              <div class="pt-gutter-md border-t border-canvas-cream-80">
-                <a href="kalender-uas.html" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
-              </div>
-            </article>
-
-            <article data-service-card data-category="Data &amp; PDDikti" class="md:col-span-5 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-md">
-                <span class="inline-flex self-start px-gutter-md py-1 rounded-full bg-amber-soft border border-amber-300 text-amber-sun font-label text-label-sm font-semibold">Data &amp; PDDikti</span>
-                <h3 class="font-headline text-headline-sm text-urban-charcoal">Koreksi IPK &amp; PDDikti — Panduan manual &amp; surat keterangan</h3>
-                <ul class="flex flex-col gap-1.5 font-body text-body-md text-neutral-40">
-                  <li class="flex items-start gap-2"><span class="material-symbols-outlined text-body-lg text-amber-sun shrink-0 mt-0.5">check_circle</span><span>Isi manual sesuai Transkrip Nilai resmi yang sah pada portal SSCASN</span></li>
-                  <li class="flex items-start gap-2"><span class="material-symbols-outlined text-body-lg text-amber-sun shrink-0 mt-0.5">check_circle</span><span>Siapkan NIM, transkrip, dan tangkapan layar bukti perbedaan data</span></li>
-                </ul>
-              </div>
-              <div class="pt-gutter-md border-t border-canvas-cream-80">
-                <a href="validasi-ipk.html" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat alur layanan →</a>
-              </div>
-            </article>
-
-            <article data-service-card data-category="Cuti &amp; Administrasi" class="md:col-span-7 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-primary-95 border border-primary-80 text-antique-blue font-label text-label-sm font-semibold">Cuti &amp; Administrasi</span>
-                  <span class="font-metric text-metric-sm text-olive-grove tabular-nums">8 / 16 Sem</span>
-                </div>
-                <h3 class="font-headline text-headline-sm text-urban-charcoal">Cuti Kuliah &amp; Masa Studi — Normal 8 / maks. 16 semester</h3>
-                <ul class="flex flex-col gap-1.5 font-body text-body-md text-neutral-40">
-                  <li class="flex items-start gap-2"><span class="material-symbols-outlined text-body-lg text-antique-blue shrink-0 mt-0.5">check_circle</span><span>Batas studi S1 normal 8 semester dan maksimum 16 semester (8 tahun)</span></li>
-                  <li class="flex items-start gap-2"><span class="material-symbols-outlined text-body-lg text-antique-blue shrink-0 mt-0.5">check_circle</span><span>Rujukan ke Admin Prodi, Admin Fakultas, SIUP, Kemahasiswaan, atau TIK</span></li>
-                </ul>
-              </div>
-              <div class="pt-gutter-md border-t border-canvas-cream-80">
-                <a href="loket-rujukan.html" class="inline-flex items-center gap-1 font-label text-label-lg text-antique-blue hover:text-heritage-red">Lihat rujukan unit →</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Kalender Akademik -->
-      <section id="kalender-akademik" class="max-w-6xl mx-auto px-4 sm:px-page-margin pb-section">
-        <div class="flex flex-col gap-gutter-lg">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <div class="flex flex-col gap-1">
-              <span class="font-label text-label-sm font-semibold text-antique-blue">JADWAL &amp; OPERASIONAL</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-urban-charcoal">Kalender akademik</h2>
-            </div>
-            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-pure-white border border-canvas-cream-80 self-start" role="tablist">
-              <button id="tab-tanggal" type="button" role="tab" aria-selected="true" aria-controls="panel-tanggal" class="cal-tab px-gutter-md py-1.5 rounded-full bg-antique-blue text-on-antique-blue font-label text-label-sm">Tanggal penting</button>
-              <button id="tab-loket" type="button" role="tab" aria-selected="false" aria-controls="panel-loket" class="cal-tab px-gutter-md py-1.5 rounded-full bg-transparent text-urban-charcoal hover:bg-canvas-cream-95 font-label text-label-sm">Jam layanan &amp; loket</button>
-            </div>
-          </div>
-
-          <div id="panel-tanggal" role="tabpanel" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <article class="glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md border-t-4 border-t-heritage-red">
-              <span class="inline-flex self-start px-gutter-md py-1 rounded-full bg-heritage-red text-on-heritage-red font-metric text-metric-sm tabular-nums">11–22 JAN</span>
-              <h3 class="font-headline text-headline-sm text-urban-charcoal">Ujian Akhir Semester</h3>
-              <p class="font-body text-body-md text-neutral-40 tabular-nums">Pelaksanaan UAS Semester Ganjil pada 11–22 Januari 2027 sesuai kalender akademik.</p>
-            </article>
-
-            <article class="glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md border-t-4 border-t-olive-grove">
-              <span class="font-metric text-metric-sm text-olive-grove tabular-nums">SEN–JUM 08.00–16.00</span>
-              <h3 class="font-headline text-headline-sm text-urban-charcoal">Loket Gedung Rektorat Lt. 1</h3>
-              <p class="font-body text-body-md text-neutral-40">Layanan tatap muka aktif hari kerja, di luar libur nasional dan cuti bersama.</p>
-            </article>
-
-            <article class="text-on-antique-blue bento-tile bento-deep-blue p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
-              <span class="font-metric text-metric-sm text-amber-soft tabular-nums">MAKS. 2 THN</span>
-              <h3 class="font-headline text-headline-sm text-on-antique-blue">Batas penyimpanan Dokkel</h3>
-              <p class="font-body text-body-md text-primary-95">Lewat batas 2 tahun, risiko kerusakan atau kehilangan berada di luar tanggung jawab DPK.</p>
-            </article>
-          </div>
-
-          <div id="panel-loket" role="tabpanel" class="hidden grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-            <article class="glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
-              <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-99 border border-emerald-300 text-tertiary-30">
-                  <span class="w-2 h-2 rounded-full bg-olive-grove"></span>
-                  <span class="font-label text-label-sm">Loket Aktif</span>
-                </span>
-                <span class="font-metric text-metric-sm text-antique-blue tabular-nums">08.00–16.00 WIB</span>
-              </div>
-              <h3 class="font-headline text-headline-sm text-urban-charcoal">Loket Dirdik — Gedung Rektorat Lt. 1</h3>
-              <p class="font-body text-body-md text-neutral-40">Beroperasi Senin–Jumat. Pengambilan Dokkel di luar jadwal prodi dilakukan menyusul setelah jadwal reguler seluruh prodi selesai.</p>
-            </article>
-
-            <article class="glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
-              <span class="font-label text-label-sm font-semibold text-heritage-red">VERIFIKASI KASUS SPESIFIK</span>
-              <h3 class="font-headline text-headline-sm text-urban-charcoal">Kelengkapan Data Pemohon</h3>
-              <p class="font-body text-body-md text-neutral-40">Selalu sertakan Nama Lengkap, NIM, Program Studi, dan bukti pendukung (transkrip/screenshot) saat menghubungi Helpdesk atau loket.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. FAQ + Panduan Cepat -->
-      <section id="faq-section" class="max-w-6xl mx-auto px-4 sm:px-page-margin pb-section">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-          <div class="lg:col-span-7 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col gap-gutter-lg">
-            <div class="flex flex-col gap-1">
-              <span class="font-label text-label-sm font-semibold text-antique-blue">PUSAT INFORMASI</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-urban-charcoal">Pertanyaan yang sering diajukan</h2>
-            </div>
-
-            <div class="flex flex-col divide-y divide-canvas-cream-80">
-              <div class="py-gutter-md first:pt-0">
-                <button type="button" class="faq-trigger w-full flex items-center justify-between gap-gutter-md text-left" aria-expanded="true">
-                  <span class="font-title text-title-md text-urban-charcoal">Bagaimana jika IPK di PDDikti berbeda saat mendaftar SSCASN?</span>
-                  <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 faq-icon">expand_less</span>
-                </button>
-                <div class="faq-answer pt-2">
-                  <p class="font-body text-body-md text-neutral-40">Isi nilai IPK secara manual sesuai Transkrip Nilai resmi yang sah dan siapkan bukti pendukung (NIM, transkrip, screenshot) apabila diperlukan surat keterangan keabsahan. Lihat <a href="validasi-ipk.html" class="text-antique-blue underline">halaman Validasi IPK</a>.</p>
-                </div>
-              </div>
-
-              <div class="py-gutter-md">
-                <button type="button" class="faq-trigger w-full flex items-center justify-between gap-gutter-md text-left" aria-expanded="false">
-                  <span class="font-title text-title-md text-urban-charcoal">Berapa lama estimasi proses Dokkel &amp; legalisir serta syaratnya?</span>
-                  <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 faq-icon">expand_more</span>
-                </button>
-                <div class="faq-answer hidden pt-2">
-                  <p class="font-body text-body-md text-neutral-40">Estimasi maksimal 15 hari kerja di luar akhir pekan, libur nasional, dan cuti bersama. Pengambilan langsung wajib membawa identitas asli; jika diwakilkan wajib Surat Kuasa asli bermeterai Rp10.000 fisik/basah &amp; TTD basah. Lihat <a href="dokkel-legalisir.html" class="text-antique-blue underline">halaman Dokkel &amp; Legalisir</a>.</p>
-                </div>
-              </div>
-
-              <div class="py-gutter-md">
-                <button type="button" class="faq-trigger w-full flex items-center justify-between gap-gutter-md text-left" aria-expanded="false">
-                  <span class="font-title text-title-md text-urban-charcoal">Kapan jadwal UAS Semester Ganjil dilaksanakan?</span>
-                  <span class="material-symbols-outlined text-title-md text-antique-blue shrink-0 faq-icon">expand_more</span>
-                </button>
-                <div class="faq-answer hidden pt-2">
-                  <p class="font-body text-body-md text-neutral-40 tabular-nums">Ujian Akhir Semester dijadwalkan pada 11–22 Januari 2027. Pastikan presensi perkuliahan dan KSM telah sesuai sebelum ujian berlangsung. Lihat <a href="kalender-uas.html" class="text-antique-blue underline">halaman Kalender &amp; UAS</a>.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <aside class="lg:col-span-5 bg-slate-900 text-pure-white bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-xl border border-slate-700 shadow-xl">
-            <div class="flex flex-col items-start gap-gutter-md">
-              <span class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-antique-blue text-on-antique-blue font-label text-label-sm">SIAP MENGURUS LAYANAN?</span>
-              <h2 class="font-headline text-headline-lg-mobile text-pure-white">Panduan Cepat</h2>
-              <p class="font-body text-body-lg text-slate-300">
-                Siapkan Nama Lengkap, NIM, Program Studi, kartu identitas asli, serta bukti pendukung sebelum menghubungi loket atau Helpdesk.
-              </p>
-            </div>
-
-            <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-slate-700">
-              <div class="flex items-center justify-between text-slate-300">
-                <span class="font-label text-label-sm">Hotline TIK</span>
-                <span class="font-metric text-metric-sm text-amber-soft tabular-nums">+62 815-1449-9919</span>
-              </div>
-              <button type="button" data-open-hotline class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors">
-                <span class="font-label text-label-lg">Buka Hotline &amp; Bantuan</span>
-                <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
-              </button>
-            </div>
-          </aside>
-        </div>
-      </section>
-    </main>
-
-    <!-- 6. Footer -->
-    <footer id="footer-bantuan" class="max-w-6xl w-full mx-auto px-4 sm:px-page-margin pb-gutter-xl">
-      <div class="glass-panel bento-tile p-6 sm:p-gutter-xl">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
-          <div class="flex flex-col gap-1">
-            <div class="flex items-center gap-gutter-sm">
-              <span class="w-3 h-3 rounded-sm bg-heritage-red shrink-0"></span>
-              <span class="font-headline text-title-md text-urban-charcoal">Direktorat Pendidikan — Universitas Pertamina</span>
-            </div>
-            <p class="font-body text-body-md text-neutral-40 tabular-nums">
-              Loket Dirdik: Gedung Rektorat Lt. 1 • Sen–Jum 08.00–16.00 WIB • Hotline TIK: +62 815-1449-9919 • WA Dirdik: [ISI_NOMOR_WA_DIRDIK]
-            </p>
-          </div>
-
-          <button type="button" data-open-hotline class="inline-flex items-center justify-center gap-2 px-gutter-lg py-2.5 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors self-start lg:self-auto shrink-0">
-            <span class="material-symbols-outlined text-base">support_agent</span>
-            <span class="font-label text-label-lg">Hotline / Bantuan</span>
-          </button>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Responsive Hotline & Bantuan Modal -->
-  <div id="hotline-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="hotline-modal-title">
-    <div class="w-full sm:max-w-lg bg-pure-white text-urban-charcoal rounded-t-2xl sm:rounded-2xl border border-canvas-cream-80 shadow-2xl p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-95 text-heritage-red font-label text-label-sm font-semibold">
-            <span class="w-2 h-2 rounded-full bg-heritage-red"></span>
-            Hotline &amp; Loket Dirdik
-          </span>
-          <h2 id="hotline-modal-title" class="font-headline text-headline-sm mt-2">Pusat Bantuan Akademik</h2>
-        </div>
-        <button id="close-hotline-modal" type="button" aria-label="Tutup jendela bantuan" class="w-9 h-9 rounded-full bg-canvas-cream-95 hover:bg-canvas-cream-90 flex items-center justify-center text-urban-charcoal shrink-0">
-          <span class="material-symbols-outlined text-title-md">close</span>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="p-3.5 rounded-xl bg-primary-95 border border-primary-80">
-          <p class="font-label text-label-sm text-antique-blue font-semibold">WA Hotline Dirdik</p>
-          <p class="font-title text-sm text-urban-charcoal mt-0.5 tabular-nums">[ISI_NOMOR_WA_DIRDIK]</p>
-          <p class="font-label text-xs text-neutral-40 mt-1">Chat WA saja (tanpa telepon) • Rektorat Lt. 1</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-tertiary-99 border border-emerald-200">
-          <p class="font-label text-label-sm text-tertiary-30 font-semibold">Hotline TIK (Sistem/SSO)</p>
-          <p class="font-title text-sm text-urban-charcoal mt-0.5 tabular-nums">+62 815-1449-9919</p>
-          <p class="font-label text-xs text-neutral-40 mt-1">Sen–Jum, 08.00–16.00 WIB (libur off)</p>
-        </div>
-      </div>
-
-      <div class="p-4 rounded-xl bg-canvas-cream border border-canvas-cream-80 flex flex-col gap-2">
-        <p class="font-label text-label-sm font-semibold text-urban-charcoal">Format Pesan &amp; Data Wajib:</p>
-        <ul class="text-body-md text-neutral-40 space-y-1 list-disc list-inside">
-          <li>Nama Lengkap, NIM, dan Program Studi</li>
-          <li>Pertanyaan/keluhan + bukti pendukung (transkrip/screenshot/identitas asli)</li>
-          <li>Rujukan unit: SIUP/Helpdesk, Admin Prodi/Fakultas, Kemahasiswaan, PMB, atau TIK</li>
-        </ul>
-      </div>
-
-      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-2">
-        <button id="close-hotline-btn" type="button" class="px-4 py-2.5 rounded-full border border-canvas-cream-80 font-label text-label-lg text-urban-charcoal hover:bg-canvas-cream-95">Tutup</button>
-        <a href="loket-rujukan.html" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-antique-blue text-on-antique-blue font-label text-label-lg hover:bg-blue-800">Halaman Loket &amp; Rujukan</a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var toggle = document.getElementById('mobile-menu-toggle');
-      var panel = document.getElementById('mobile-nav-panel');
-      if (toggle && panel) {
-        toggle.addEventListener('click', function () {
-          var isHidden = panel.classList.contains('hidden');
-          panel.classList.toggle('hidden', !isHidden);
-          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-        });
-      }
-
-      var modal = document.getElementById('hotline-modal');
-      var openBtns = document.querySelectorAll('[data-open-hotline]');
-      var closeX = document.getElementById('close-hotline-modal');
-      var closeBtn = document.getElementById('close-hotline-btn');
-
-      function openModal() {
-        if (!modal) return;
-        modal.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
-      }
-      function closeModal() {
-        if (!modal) return;
-        modal.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-      }
-
-      openBtns.forEach(function (btn) { btn.addEventListener('click', openModal); });
-      if (closeX) closeX.addEventListener('click', closeModal);
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      if (modal) {
-        modal.addEventListener('click', function (e) {
-          if (e.target === modal) closeModal();
-        });
-      }
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
-      });
-
-      var pills = document.querySelectorAll('.filter-pill');
-      var cards = document.querySelectorAll('[data-service-card]');
-
-      function applyFilter(category) {
-        pills.forEach(function (pill) {
-          var isMatch = pill.getAttribute('data-filter-pill') === category;
-          pill.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-          pill.classList.toggle('bg-antique-blue', isMatch);
-          pill.classList.toggle('text-on-antique-blue', isMatch);
-          pill.classList.toggle('border-antique-blue', isMatch);
-          pill.classList.toggle('bg-pure-white', !isMatch);
-          pill.classList.toggle('text-urban-charcoal', !isMatch);
-          pill.classList.toggle('border-canvas-cream-80', !isMatch);
-        });
-        cards.forEach(function (card) {
-          var show = category === 'Semua layanan' || card.getAttribute('data-category') === category;
-          card.classList.toggle('hidden', !show);
-        });
-      }
-
-      pills.forEach(function (pill) {
-        pill.addEventListener('click', function () { applyFilter(pill.getAttribute('data-filter-pill')); });
-      });
-
-      var searchForm = document.getElementById('portal-search-form');
-      var searchInput = document.getElementById('portal-search-input');
-      if (searchForm && searchInput) {
-        searchForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var q = searchInput.value.trim().toLowerCase();
-          if (!q) {
-            applyFilter('Semua layanan');
-          } else {
-            pills.forEach(function (pill) {
-              pill.setAttribute('aria-pressed', 'false');
-              pill.classList.remove('bg-antique-blue', 'text-on-antique-blue', 'border-antique-blue');
-              pill.classList.add('bg-pure-white', 'text-urban-charcoal', 'border-canvas-cream-80');
-            });
-            cards.forEach(function (card) {
-              card.classList.toggle('hidden', card.textContent.toLowerCase().indexOf(q) === -1);
-            });
-          }
-          var target = document.getElementById('jelajahi-layanan');
-          if (target) target.scrollIntoView({ behavior: 'smooth' });
-        });
-      }
-
-      var tabTanggal = document.getElementById('tab-tanggal');
-      var tabLoket = document.getElementById('tab-loket');
-      var panelTanggal = document.getElementById('panel-tanggal');
-      var panelLoket = document.getElementById('panel-loket');
-      function switchCalTab(activeTab) {
-        var isTanggal = activeTab === 'tanggal';
-        tabTanggal.setAttribute('aria-selected', isTanggal ? 'true' : 'false');
-        tabLoket.setAttribute('aria-selected', isTanggal ? 'false' : 'true');
-        tabTanggal.classList.toggle('bg-antique-blue', isTanggal);
-        tabTanggal.classList.toggle('text-on-antique-blue', isTanggal);
-        tabTanggal.classList.toggle('text-urban-charcoal', !isTanggal);
-        tabLoket.classList.toggle('bg-antique-blue', !isTanggal);
-        tabLoket.classList.toggle('text-on-antique-blue', !isTanggal);
-        tabLoket.classList.toggle('text-urban-charcoal', isTanggal);
-        panelTanggal.classList.toggle('hidden', !isTanggal);
-        panelLoket.classList.toggle('hidden', isTanggal);
-      }
-      if (tabTanggal && tabLoket) {
-        tabTanggal.addEventListener('click', function () { switchCalTab('tanggal'); });
-        tabLoket.addEventListener('click', function () { switchCalTab('loket'); });
-      }
-
+      // FAQ accordion
       document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
         trigger.addEventListener('click', function () {
           var expanded = trigger.getAttribute('aria-expanded') === 'true';
