@@ -1,0 +1,15 @@
+name: PR Quality
+on:
+  pull_request_target:
+    types: [opened, reopened]
+permissions: {}
+cache-mode: none
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  anti-slop:
+    name: Anti Slop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peakoss/anti-slop@v0.4.0
