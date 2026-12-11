@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalender Akademik &amp; UAS — Portal Akademik Direktorat Pendidikan Universitas Pertamina</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'canvas-cream': '#F3F7FC',
+            'canvas-cream-80': '#CBD5E1',
+            'canvas-cream-90': '#E2E8F0',
+            'canvas-cream-95': '#EAF1F8',
+            'pure-white': '#FFFFFF',
+            'urban-charcoal': '#1E293B',
+            'neutral-40': '#475569',
+            'antique-blue': '#1D4ED8',
+            'on-antique-blue': '#FFFFFF',
+            'primary-80': '#93C5FD',
+            'primary-95': '#EFF6FF',
+            'heritage-red': '#E11D48',
+            'on-heritage-red': '#FFFFFF',
+            'olive-grove': '#059669',
+            'tertiary-30': '#065F46',
+            'tertiary-99': '#ECFDF5',
+            'amber-sun': '#D97706',
+            'amber-soft': '#FEF3C7',
+          },
+          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '64px', 'page-margin': '24px' },
+          fontFamily: {
+            'display': ['"Poppins"', 'sans-serif'],
+            'headline': ['"Poppins"', 'sans-serif'],
+            'title': ['"Poppins"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'metric': ['"Poppins"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg-mobile': ['25px', { lineHeight: '33px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+            'metric-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bento-ambient-canvas {
+      background-color: #F3F7FC;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 8% 6%, rgba(29, 78, 216, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 40% at 92% 14%, rgba(5, 150, 105, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 38% at 84% 55%, rgba(225, 29, 72, 0.14) 0%, transparent 62%);
+    }
+    .glass-nav { background-color: rgba(255, 255, 255, 0.78); backdrop-filter: blur(24px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.92); box-shadow: 0 12px 32px -10px rgba(29, 78, 216, 0.16); }
+    .glass-panel { background-color: rgba(255, 255, 255, 0.72); backdrop-filter: blur(22px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.88); box-shadow: 0 14px 36px -14px rgba(29, 78, 216, 0.15); }
+    .glass-panel:hover { background-color: rgba(255, 255, 255, 0.86); }
+    .glass-row { background-color: rgba(255, 255, 255, 0.74); backdrop-filter: blur(20px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.88); }
+    .glass-row:hover { background-color: rgba(255, 255, 255, 0.9); }
+    .bento-tile { border-radius: 20px; }
+    .bento-deep-blue { background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 55%, #0284C7 100%); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 22px 48px -14px rgba(29, 78, 216, 0.42); }
+  </style>
+</head>
+<body class="bento-ambient-canvas text-urban-charcoal antialiased relative overflow-x-hidden">
+  <div class="min-h-screen flex flex-col relative z-10">
+    <header class="sticky top-0 z-30 pt-gutter-md px-4 sm:px-page-margin">
+      <div class="max-w-6xl mx-auto glass-nav bento-tile px-4 sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-3">
+        <a href="#kalender-perkuliahan" class="flex items-center gap-gutter-sm min-w-0">
+          <span class="w-3 h-3 rounded-sm bg-heritage-red shrink-0"></span>
+          <span class="font-headline text-sm sm:text-title-md text-urban-charcoal truncate">Direktorat Pendidikan — Portal Akademik</span>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#kalender-perkuliahan" aria-current="page" class="font-label text-label-lg text-antique-blue border-b-2 border-antique-blue pb-1">Kalender</a>
+          <a href="#cuti-ksm" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Cuti &amp; KSM</a>
+          <a href="#footer-bantuan" class="font-label text-label-lg text-urban-charcoal hover:text-antique-blue">Rujukan Unit</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#footer-bantuan" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-gutter-md py-2 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 transition-colors">
+            <span class="material-symbols-outlined text-base">support_agent</span>
+            <span class="font-label text-xs sm:text-label-lg whitespace-nowrap">Hotline / Bantuan</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-panel" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white text-urban-charcoal border border-canvas-cream-80">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-panel" class="hidden lg:hidden max-w-6xl mx-auto mt-gutter-sm glass-panel bento-tile px-gutter-lg py-gutter-md">
+        <nav class="flex flex-col gap-2">
+          <a href="#kalender-perkuliahan" class="font-label text-label-lg text-antique-blue py-1.5">Kalender &amp; UAS</a>
+          <a href="#cuti-ksm" class="font-label text-label-lg text-urban-charcoal py-1.5">Cuti &amp; KSM</a>
+          <a href="#footer-bantuan" class="mt-1 inline-flex items-center justify-center gap-2 px-gutter-md py-2.5 rounded-full bg-heritage-red text-on-heritage-red font-label text-label-lg">
+            <span class="material-symbols-outlined text-base">support_agent</span>
+            <span>Hotline / Bantuan</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="kalender-perkuliahan" class="flex-1">
+      <div class="max-w-6xl mx-auto px-4 sm:px-page-margin pt-gutter-lg">
+        <span class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-full glass-panel text-urban-charcoal font-label text-label-sm">
+          <span class="text-neutral-40">Beranda /</span>
+          <span class="text-antique-blue font-semibold">Kalender Akademik &amp; UAS</span>
+        </span>
+      </div>
+
+      <section class="max-w-6xl mx-auto px-4 sm:px-page-margin pt-gutter-lg pb-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="md:col-span-6 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col items-start gap-gutter-md">
+              <span class="inline-flex items-center gap-2 px-gutter-md py-1 rounded-full bg-tertiary-99 border border-emerald-300 text-tertiary-30 font-label text-label-sm font-semibold">
+                <span class="w-2 h-2 rounded-full bg-olive-grove"></span>Kalender &amp; Perkuliahan
+              </span>
+              <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-urban-charcoal text-balance">Jadwal UAS, Ketentuan Libur, Cuti &amp; Masa Studi</h1>
+              <p class="font-body text-body-lg text-neutral-40">Rujukan resmi jadwal Ujian Akhir Semester, penyesuaian hari libur nasional dan cuti bersama, serta aturan cuti akademik dan batas masa studi di Universitas Pertamina.</p>
+            </div>
+            <a href="#cuti-ksm" class="inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 self-start">
+              <span class="font-label text-label-lg">Lihat Aturan Cuti &amp; KSM</span>
+              <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
+            </a>
+          </div>
+
+          <article class="md:col-span-6 text-on-antique-blue bento-tile bento-deep-blue p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-full bg-pure-white flex items-center justify-center text-antique-blue"><span class="material-symbols-outlined">calendar_month</span></span>
+                <span class="px-gutter-md py-1 rounded-full bg-amber-soft text-amber-sun font-label text-label-sm font-semibold">SKB 3 Menteri</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-on-antique-blue">Libur &amp; Nataru</h2>
+              <p class="font-body text-body-md text-primary-95 tabular-nums">
+                Mengikuti SKB 3 Menteri, Kalender Akademik &amp; surat edaran; tidak ada libur 11 hari berturut-turut saat Nataru (24 Des cuti bersama, 25 Des &amp; 1 Jan libur nasional, 28–31 Des dialihkan/daring; praktikum/studio/bengkel yang sulit daring tetap luring di jadwal lain).
+              </p>
+            </header>
+            <div class="pt-gutter-md border-t border-primary-80 flex items-center justify-between">
+              <span class="font-label text-label-sm text-primary-95">Status Perkuliahan</span>
+              <span class="font-metric text-metric-sm text-amber-soft">Sesuai Surat Edaran</span>
+            </div>
+          </article>
+
+          <article class="md:col-span-6 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md border-t-4 border-t-heritage-red">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <span class="inline-flex self-start px-gutter-md py-1 rounded-full bg-heritage-red text-on-heritage-red font-metric text-metric-sm tabular-nums">11–22 Jan 2027</span>
+                <h2 class="font-headline text-headline-sm text-urban-charcoal tabular-nums">11–22 Jan 2027 • Jadwal UAS</h2>
+                <p class="font-body text-body-md text-neutral-40">Pantau rincian jadwal per mata kuliah secara berkala di SIUP.</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-secondary-95 flex items-center justify-center shrink-0 text-heritage-red"><span class="material-symbols-outlined">event</span></span>
+            </header>
+            <div class="pt-gutter-md border-t border-canvas-cream-80 flex items-center justify-between">
+              <span class="font-label text-label-sm text-neutral-40">Portal Jadwal</span>
+              <span class="font-metric text-metric-sm text-antique-blue">SIUP Universitas Pertamina</span>
+            </div>
+          </article>
+
+          <article class="md:col-span-6 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md border-t-4 border-t-olive-grove">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <span class="inline-flex self-start px-gutter-md py-1 rounded-full bg-tertiary-99 border border-emerald-300 text-tertiary-30 font-metric text-metric-sm tabular-nums">8 / 16 Sem</span>
+                <h2 class="font-headline text-headline-sm text-urban-charcoal tabular-nums">8 / 16 Sem • Masa Studi S1</h2>
+                <p class="font-body text-body-md text-neutral-40">Masa studi normal 8 semester dan maksimal 16 semester (8 tahun) sesuai Peraturan Akademik.</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-tertiary-99 flex items-center justify-center shrink-0 text-olive-grove"><span class="material-symbols-outlined">school</span></span>
+            </header>
+            <div class="pt-gutter-md border-t border-canvas-cream-80 flex items-center justify-between">
+              <span class="font-label text-label-sm text-neutral-40">Batas Normal / Maksimum</span>
+              <span class="font-metric text-metric-sm text-olive-grove tabular-nums">8 / 16 Semester</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="cuti-ksm" class="max-w-6xl mx-auto px-4 sm:px-page-margin pb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-5 glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col items-start gap-gutter-md">
+              <span class="px-gutter-md py-1 rounded-full bg-primary-95 border border-primary-80 text-antique-blue font-label text-label-sm font-semibold">Administrasi &amp; Studi</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-urban-charcoal">Cuti, KSM &amp; Peninjauan Kasus</h2>
+            </div>
+            <div class="bg-amber-soft/70 border border-amber-300 rounded-lg p-gutter-lg flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pure-white text-amber-sun font-label text-label-sm font-semibold">Catatan Koordinasi</span>
+                <span class="material-symbols-outlined text-amber-sun">info</span>
+              </div>
+              <p class="font-body text-body-md text-urban-charcoal">
+                Peninjauan kebijakan khusus atau eskalasi lintas unit maupun ke LLDIKTI memerlukan koordinasi lebih lanjut tanpa estimasi waktu tetap di luar ketentuan resmi yang berlaku.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <ul class="flex flex-col gap-gutter-md h-full justify-between">
+              <li class="glass-row bento-tile flex items-center justify-between gap-gutter-md p-gutter-lg border-l-4 border-l-antique-blue">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-10 h-10 rounded-full bg-primary-95 flex items-center justify-center shrink-0 text-antique-blue"><span class="material-symbols-outlined">pause_circle</span></span>
+                  <div>
+                    <p class="font-title text-title-md text-urban-charcoal">Cuti Akademik &amp; Administrasi</p>
+                    <p class="font-body text-body-md text-neutral-40">Dikoordinasikan melalui Admin Prodi dengan mengikuti tenggat pengajuan dan ketentuan pembayaran/administrasi di SIUP.</p>
+                  </div>
+                </div>
+                <span class="font-title text-title-md text-antique-blue shrink-0">→</span>
+              </li>
+
+              <li class="glass-row bento-tile flex items-center justify-between gap-gutter-md p-gutter-lg border-l-4 border-l-olive-grove">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-10 h-10 rounded-full bg-tertiary-99 flex items-center justify-center shrink-0 text-olive-grove"><span class="material-symbols-outlined">checklist</span></span>
+                  <div>
+                    <p class="font-title text-title-md text-urban-charcoal">Presensi Sebelum KSM Disetujui</p>
+                    <p class="font-body text-body-md text-neutral-40">Tercatat ‘Kosong’ dan tidak memotong persentase kehadiran setelah KSM disetujui.</p>
+                  </div>
+                </div>
+                <span class="font-title text-title-md text-olive-grove shrink-0">→</span>
+              </li>
+
+              <li class="glass-row bento-tile flex items-center justify-between gap-gutter-md p-gutter-lg border-l-4 border-l-amber-sun">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-10 h-10 rounded-full bg-amber-soft flex items-center justify-center shrink-0 text-amber-sun"><span class="material-symbols-outlined">workspace_premium</span></span>
+                  <div>
+                    <p class="font-title text-title-md text-urban-charcoal">Surat Perkiraan Lulus Normal</p>
+                    <p class="font-body text-body-md text-neutral-40">Koordinasikan kebutuhan surat keterangan perkiraan lulus normal (expected graduation date) ke Admin Fakultas.</p>
+                  </div>
+                </div>
+                <span class="font-title text-title-md text-amber-sun shrink-0">→</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer-bantuan" class="max-w-6xl w-full mx-auto px-4 sm:px-page-margin pb-gutter-xl">
+      <div class="glass-panel bento-tile p-6 sm:p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm bg-heritage-red"></span>
+            <span class="font-headline text-title-md text-urban-charcoal">Direktorat Pendidikan — Universitas Pertamina</span>
+          </div>
+          <p class="font-body text-body-md text-neutral-40 mt-1">Loket layanan akademik • Gedung Rektorat Lt. 1 • Senin–Jumat 08.00–16.00 WIB (di luar libur nasional &amp; cuti bersama)</p>
+        </div>
+        <a href="#kalender-perkuliahan" class="inline-flex items-center justify-center gap-2 px-gutter-lg py-2.5 rounded-full bg-heritage-red text-on-heritage-red hover:bg-rose-700 font-label text-label-lg self-start lg:self-auto shrink-0">
+          <span class="material-symbols-outlined text-base">support_agent</span>
+          <span>Hotline / Bantuan</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var panel = document.getElementById('mobile-nav-panel');
+      if (toggle && panel) {
+        toggle.addEventListener('click', function () {
+          var isHidden = panel.classList.contains('hidden');
+          panel.classList.toggle('hidden', !isHidden);
+          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
