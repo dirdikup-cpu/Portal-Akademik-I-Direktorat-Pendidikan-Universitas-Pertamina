@@ -18,51 +18,26 @@
     details > summary::-webkit-details-marker { display: none; }
   </style>
 </head>
-<body class="min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
-  <!-- Garis 3 warna khas Pertamina -->
+<body class="min-h-screen flex flex-col antialiased">
   <div class="h-1.5 w-full grid grid-cols-3 sticky top-0 z-50" aria-hidden="true">
-    <div class="bg-[#E11D2A]"></div>
-    <div class="bg-[#0072BC]"></div>
-    <div class="bg-[#8CC63F]"></div>
+    <div class="bg-[#E11D2A]"></div><div class="bg-[#0072BC]"></div><div class="bg-[#8CC63F]"></div>
   </div>
 
-  <!-- Header Global (Logo Universitas Pertamina) -->
   <header class="sticky top-1.5 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="BerandaSsoPortal.html" class="flex items-center gap-3 min-w-0">
-        <!-- Logo UPER (SVG inline agar aman di Stitch; jika ingin pakai file lokal, ganti blok ini dengan <img src="assets/universitas-pertamina-logo.png" ...>) -->
-        <span class="h-10 w-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 p-1" aria-hidden="true">
-          <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <!-- Lingkaran daun selang-seling biru & hijau -->
-            <g transform="translate(60,60)">
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#8CC63F" transform="rotate(0)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#0072BC" transform="rotate(30)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#8CC63F" transform="rotate(60)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#0072BC" transform="rotate(90)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#8CC63F" transform="rotate(120)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#0072BC" transform="rotate(150)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#8CC63F" transform="rotate(180)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#0072BC" transform="rotate(210)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#8CC63F" transform="rotate(240)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#0072BC" transform="rotate(270)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#8CC63F" transform="rotate(300)"/>
-              <ellipse cx="0" cy="-42" rx="6.5" ry="12" fill="#0072BC" transform="rotate(330)"/>
-              <!-- Figur merah di tengah -->
-              <circle cx="0" cy="-16" r="8.5" fill="#E11D2A"/>
-              <path d="M-24,-10 L-4,24 L-4,44 L4,44 L4,24 L24,-10 L15,-10 L0,13 L-15,-10 Z" fill="#E11D2A"/>
-            </g>
-          </svg>
-        </span>
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+        <img src="./assets/universitas-pertamina-logo.png" alt="Logo Universitas Pertamina" class="h-10 w-10 rounded-lg bg-white border border-slate-200 object-contain shrink-0 p-1" onerror="this.style.display='none'; document.getElementById('logo-fb').classList.remove('hidden');">
+        <span id="logo-fb" class="hidden h-10 w-10 rounded-lg bg-[#0F2B5B] text-white font-heading font-bold flex items-center justify-center shrink-0">UP</span>
         <div class="min-w-0">
           <p class="font-heading text-sm sm:text-base font-bold text-[#0F2B5B] truncate">Direktorat Pendidikan — Portal Akademik</p>
           <p class="text-[11px] text-slate-500 hidden sm:block">Universitas Pertamina</p>
         </div>
       </a>
       <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1 text-sm font-medium">
-        <a href="BerandaSsoPortal.html" aria-current="page" class="px-3.5 py-2 rounded-lg bg-[#0F2B5B] text-white">Beranda</a>
-        <a href="../dokkel-legalisir-portal/DokkelLegalisirPortal.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Dokkel &amp; Legalisir</a>
-        <a href="../kalender-akademik-portal/KalenderAkademikPortal.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Kalender</a>
-        <a href="../loket-rujukan-portal/LoketRujukanPortal.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Loket &amp; Rujukan</a>
+        <a href="./index.html" aria-current="page" class="px-3.5 py-2 rounded-lg bg-[#0F2B5B] text-white">Beranda</a>
+        <a href="./dokkel.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Dokkel &amp; Legalisir</a>
+        <a href="./kalender.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Kalender</a>
+        <a href="./loket.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Loket &amp; Rujukan</a>
       </nav>
       <button type="button" onclick="toggleBot(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#E11D2A] hover:bg-[#C41622] text-white text-xs sm:text-sm font-medium transition shrink-0">
         <span class="material-symbols-outlined text-base" aria-hidden="true">support_agent</span><span>Hotline / Bantuan</span>
@@ -71,7 +46,6 @@
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
-    <!-- 1. Hero Tanpa Foto (Informatif dengan Panel Ringkasan Layanan) -->
     <section class="uper-hero-blue text-white rounded-2xl p-6 sm:p-9 shadow-sm">
       <div class="grid lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-7 space-y-4">
@@ -85,11 +59,10 @@
           <div class="flex flex-col sm:flex-row gap-2 max-w-lg pt-1">
             <label for="hero-search" class="sr-only">Cari info legalisir, UAS, cuti, PDDikti</label>
             <input id="hero-search" type="text" placeholder="Cari info legalisir, UAS, cuti, PDDikti..." class="flex-1 px-4 py-2.5 rounded-xl text-slate-800 bg-white border-0 text-sm focus:outline-none focus:ring-2 focus:ring-white/80">
-            <button type="button" onclick="toggleBot(true)" class="px-5 py-2.5 rounded-xl bg-[#E11D2A] hover:bg-[#C41622] text-white text-sm font-medium transition-colors">Cari Info</button>
+            <button type="button" onclick="openBotWithQuery()" class="px-5 py-2.5 rounded-xl bg-[#E11D2A] hover:bg-[#C41622] text-white text-sm font-medium transition-colors">Cari Info</button>
           </div>
         </div>
 
-        <!-- Panel Status Loket & Agenda Terdekat (Menggantikan Foto) -->
         <div class="lg:col-span-5 bg-white/10 border border-white/20 rounded-2xl p-5 space-y-3 backdrop-blur-sm">
           <div class="flex items-center justify-between border-b border-white/15 pb-3">
             <span class="text-xs font-semibold uppercase tracking-wider text-white">Info Cepat Loket</span>
@@ -123,100 +96,94 @@
       </div>
     </section>
 
-    <!-- 2. 4 Kartu Akses Cepat (Ringkas & Padat) -->
     <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <a href="../dokkel-legalisir-portal/DokkelLegalisirPortal.html" class="uper-card rounded-2xl p-5 border-t-4 border-t-[#0072BC] hover:-translate-y-0.5 transition">
+      <a href="./dokkel.html" class="uper-card rounded-2xl p-5 border-t-4 border-t-[#0072BC] hover:-translate-y-0.5 transition">
         <span class="material-symbols-outlined text-[#0072BC] text-2xl" aria-hidden="true">description</span>
         <h2 class="font-heading font-semibold text-[#0F2B5B] mt-3">Dokumen Kelulusan</h2>
         <p class="text-xs text-slate-600 mt-1">Penerbitan, legalisir, dan pengambilan ijazah/transkrip.</p>
         <p class="text-xs font-semibold text-[#0072BC] mt-3">Buka panduan →</p>
       </a>
-      <a href="../kalender-akademik-portal/KalenderAkademikPortal.html" class="uper-card rounded-2xl p-5 border-t-4 border-t-[#E11D2A] hover:-translate-y-0.5 transition">
+      <a href="./kalender.html" class="uper-card rounded-2xl p-5 border-t-4 border-t-[#E11D2A] hover:-translate-y-0.5 transition">
         <span class="material-symbols-outlined text-[#E11D2A] text-2xl" aria-hidden="true">event</span>
         <h2 class="font-heading font-semibold text-[#0F2B5B] mt-3">Jadwal &amp; UAS</h2>
         <p class="text-xs text-slate-600 mt-1">UAS 11–22 Jan 2027 &amp; ketentuan libur Nataru SKB 3 Menteri.</p>
         <p class="text-xs font-semibold text-[#E11D2A] mt-3">Lihat kalender →</p>
       </a>
-      <a href="../kalender-akademik-portal/KalenderAkademikPortal.html" class="uper-card rounded-2xl p-5 border-t-4 border-t-[#8CC63F] hover:-translate-y-0.5 transition">
+      <a href="./kalender.html" class="uper-card rounded-2xl p-5 border-t-4 border-t-[#8CC63F] hover:-translate-y-0.5 transition">
         <span class="material-symbols-outlined text-emerald-700 text-2xl" aria-hidden="true">school</span>
         <h2 class="font-heading font-semibold text-[#0F2B5B] mt-3">Cuti &amp; Masa Studi</h2>
-        <p class="text-xs text-slate-600 mt-1 text-balance">Aturan KSM, presensi, cuti akademik, dan masa studi S1.</p>
+        <p class="text-xs text-slate-600 mt-1">Aturan KSM, presensi, cuti akademik, dan masa studi S1.</p>
         <p class="text-xs font-semibold text-emerald-700 mt-3">Pelajari aturan →</p>
       </a>
-      <a href="../loket-rujukan-portal/LoketRujukanPortal.html" class="uper-card rounded-2xl p-5 border-t-4 border-t-[#0F2B5B] hover:-translate-y-0.5 transition">
+      <a href="./loket.html" class="uper-card rounded-2xl p-5 border-t-4 border-t-[#0F2B5B] hover:-translate-y-0.5 transition">
         <span class="material-symbols-outlined text-[#0F2B5B] text-2xl" aria-hidden="true">hub</span>
         <h2 class="font-heading font-semibold text-[#0F2B5B] mt-3">Data &amp; Rujukan Unit</h2>
-        <p class="text-xs text-slate-600 mt-1 text-balance">Koreksi PDDikti, Helpdesk, SIUP, dan kontak unit terkait.</p>
+        <p class="text-xs text-slate-600 mt-1">Koreksi PDDikti, Helpdesk, SIUP, dan kontak unit terkait.</p>
         <p class="text-xs font-semibold text-[#0F2B5B] mt-3">Lihat rujukan →</p>
       </a>
     </section>
 
-    <!-- 3. Pengumuman & Agenda Akademik + Ketentuan Penting -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-  <!-- Kolom Kiri: Agenda & Ketentuan Terkini -->
-  <div class="lg:col-span-7 uper-card rounded-2xl p-6 space-y-4">
-    <div class="flex items-center justify-between">
-      <h2 class="font-heading text-lg font-bold text-[#0F2B5B]">Agenda &amp; Ketentuan Terkini</h2>
-      <a href="kalender.html" class="text-xs font-semibold text-[#0072BC] hover:underline">Lihat semua</a>
-    </div>
-    <div class="divide-y divide-slate-200 text-sm">
-      <div class="py-3 first:pt-0 flex items-start gap-3.5">
-        <span class="w-16 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">UAS</span>
-        <div class="min-w-0 flex-1">
-          <p class="font-semibold text-[#0F2B5B]">Ujian Akhir Semester (11–22 Januari 2027)</p>
-          <p class="text-slate-600 text-xs mt-0.5">Pantau jadwal per mata kuliah dan ruang ujian secara berkala melalui SIUP.</p>
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="lg:col-span-7 uper-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-heading text-lg font-bold text-[#0F2B5B]">Agenda &amp; Ketentuan Terkini</h2>
+          <a href="./kalender.html" class="text-xs font-semibold text-[#0072BC] hover:underline">Lihat semua</a>
+        </div>
+        <div class="divide-y divide-slate-200 text-sm">
+          <div class="py-3 first:pt-0 flex items-start gap-3.5">
+            <span class="w-16 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">UAS</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-[#0F2B5B]">Ujian Akhir Semester (11–22 Januari 2027)</p>
+              <p class="text-slate-600 text-xs mt-0.5">Pantau jadwal per mata kuliah dan ruang ujian secara berkala melalui SIUP.</p>
+            </div>
+          </div>
+          <div class="py-3 flex items-start gap-3.5">
+            <span class="w-16 py-1 rounded-lg bg-sky-50 text-[#0072BC] text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">Nataru</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-[#0F2B5B]">Penyesuaian Perkuliahan Akhir Tahun</p>
+              <p class="text-slate-600 text-xs mt-0.5">Mengikuti SKB 3 Menteri (24 Des cuti bersama, 25 Des &amp; 1 Jan libur nasional, 28–31 Des dialihkan/daring).</p>
+            </div>
+          </div>
+          <div class="py-3 flex items-start gap-3.5">
+            <span class="w-16 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">Dokkel</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-[#0F2B5B]">Batas Penyimpanan &amp; Keamanan Data</p>
+              <p class="text-slate-600 text-xs mt-0.5">Penyimpanan maksimal 2 tahun dan layanan reguler tidak menyediakan pengiriman softfile/scan.</p>
+            </div>
+          </div>
+          <div class="py-3 last:pb-0 flex items-start gap-3.5">
+            <span class="w-16 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">S1</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-[#0F2B5B]">Masa Studi Normal &amp; Maksimal</p>
+              <p class="text-slate-600 text-xs mt-0.5">Normal 8 semester dan maksimal 16 semester (8 tahun) sesuai Peraturan Akademik.</p>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="py-3 flex items-start gap-3.5">
-        <span class="w-16 py-1 rounded-lg bg-sky-50 text-[#0072BC] text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">Nataru</span>
-        <div class="min-w-0 flex-1">
-          <p class="font-semibold text-[#0F2B5B]">Penyesuaian Perkuliahan Akhir Tahun</p>
-          <p class="text-slate-600 text-xs mt-0.5">Mengikuti SKB 3 Menteri (24 Des cuti bersama, 25 Des &amp; 1 Jan libur nasional, 28–31 Des dialihkan/daring).</p>
-        </div>
-      </div>
-      <div class="py-3 flex items-start gap-3.5">
-        <span class="w-16 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">Dokkel</span>
-        <div class="min-w-0 flex-1">
-          <p class="font-semibold text-[#0F2B5B]">Batas Penyimpanan &amp; Keamanan Data</p>
-          <p class="text-slate-600 text-xs mt-0.5">Penyimpanan maksimal 2 tahun dan layanan reguler tidak menyediakan pengiriman softfile/scan.</p>
-        </div>
-      </div>
-      <div class="py-3 last:pb-0 flex items-start gap-3.5">
-        <span class="w-16 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">S1</span>
-        <div class="min-w-0 flex-1">
-          <p class="font-semibold text-[#0F2B5B]">Masa Studi Normal &amp; Maksimal</p>
-          <p class="text-slate-600 text-xs mt-0.5">Normal 8 semester dan maksimal 16 semester (8 tahun) sesuai Peraturan Akademik.</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- Kolom Kanan: Direktori Rujukan Unit -->
-  <div class="lg:col-span-5 uper-card rounded-2xl p-6 space-y-4">
-    <h2 class="font-heading text-lg font-bold text-[#0F2B5B]">Direktori Rujukan Unit</h2>
-    <div class="space-y-3 text-sm">
-      <div class="p-3.5 rounded-xl bg-[#F6F9FC] border border-slate-200 border-l-4 border-l-[#0072BC]">
-        <p class="font-semibold text-[#0F2B5B]">Helpdesk &amp; SIUP</p>
-        <p class="text-xs text-slate-600 mt-0.5">Layanan daring, administrasi/pembayaran, dan pemantauan jadwal kuliah &amp; UAS.</p>
+      <div class="lg:col-span-5 uper-card rounded-2xl p-6 space-y-4">
+        <h2 class="font-heading text-lg font-bold text-[#0F2B5B]">Direktori Rujukan Unit</h2>
+        <div class="space-y-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-[#F6F9FC] border border-slate-200 border-l-4 border-l-[#0072BC]">
+            <p class="font-semibold text-[#0F2B5B]">Helpdesk &amp; SIUP</p>
+            <p class="text-xs text-slate-600 mt-0.5">Layanan daring, administrasi/pembayaran, dan pemantauan jadwal kuliah &amp; UAS.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F6F9FC] border border-slate-200 border-l-4 border-l-amber-500">
+            <p class="font-semibold text-[#0F2B5B]">Admin Prodi &amp; Fakultas</p>
+            <p class="text-xs text-slate-600 mt-0.5">Koordinasi cuti akademik, KSM, dan surat keterangan perkiraan lulus normal.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F6F9FC] border border-slate-200 border-l-4 border-l-[#8CC63F]">
+            <p class="font-semibold text-[#0F2B5B]">Kemahasiswaan, PMB &amp; TIK</p>
+            <p class="text-xs text-slate-600 mt-0.5">Beasiswa/kemahasiswaan, penerimaan mahasiswa baru, atau kendala teknis sistem.</p>
+          </div>
+        </div>
       </div>
-      <div class="p-3.5 rounded-xl bg-[#F6F9FC] border border-slate-200 border-l-4 border-l-amber-500">
-        <p class="font-semibold text-[#0F2B5B]">Admin Prodi &amp; Fakultas</p>
-        <p class="text-xs text-slate-600 mt-0.5">Koordinasi cuti akademik, KSM, dan surat keterangan perkiraan lulus normal.</p>
-      </div>
-      <div class="p-3.5 rounded-xl bg-[#F6F9FC] border border-slate-200 border-l-4 border-l-[#8CC63F]">
-        <p class="font-semibold text-[#0F2B5B]">Kemahasiswaan, PMB &amp; TIK</p>
-        <p class="text-xs text-slate-600 mt-0.5">Beasiswa/kemahasiswaan, penerimaan mahasiswa baru, atau kendala teknis sistem.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-      
-    <!-- 4. FAQ Singkat (Accordion agar padat & rapi) -->
     <section class="uper-card rounded-2xl p-6 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="font-heading text-lg font-bold text-[#0F2B5B]">Pertanyaan yang Sering Diajukan (FAQ)</h2>
-        <a href="../loket-rujukan-portal/LoketRujukanPortal.html" class="text-xs font-semibold text-[#0072BC] hover:underline">Buka halaman Loket →</a>
+        <a href="./loket.html" class="text-xs font-semibold text-[#0072BC] hover:underline">Buka halaman Loket →</a>
       </div>
       <div class="divide-y divide-slate-200 text-sm">
         <details class="py-3 group" open>
@@ -231,7 +198,7 @@
             <span>Apa syarat pengambilan Dokkel jika diwakilkan?</span>
             <span class="text-[#0072BC] text-xs">+ / −</span>
           </summary>
-          <p class="text-slate-600 text-xs mt-2 text-balance">Surat Kuasa asli bermeterai Rp10.000 fisik/basah &amp; TTD basah (bit.ly/dokumensuratkuasa), fotokopi identitas kedua pihak, serta identitas asli penerima kuasa.</p>
+          <p class="text-slate-600 text-xs mt-2">Surat Kuasa asli bermeterai Rp10.000 fisik/basah &amp; TTD basah (bit.ly/dokumensuratkuasa), fotokopi identitas kedua pihak, serta identitas asli penerima kuasa.</p>
         </details>
         <details class="py-3 group">
           <summary class="flex items-center justify-between cursor-pointer font-semibold text-[#0F2B5B]">
@@ -244,7 +211,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8">
     <div class="uper-card rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
@@ -260,242 +226,91 @@
     </div>
   </footer>
 
-  <!-- GLOBAL BOT AI WIDGET -->
-<div class="fixed bottom-5 right-5 z-[9999] pointer-events-auto">
-  <div id="ai-panel" class="hidden mb-3 w-80 sm:w-96 uper-card rounded-2xl overflow-hidden border border-[#0072BC]/30">
-    <div class="px-4 py-3 bg-[#0F2B5B] text-white flex items-center justify-between">
-      <div>
-        <p class="font-heading text-sm font-semibold">Asisten Dirdik AI</p>
-        <p id="ai-status" class="text-xs text-sky-200">Mode FAQ lokal (belum terhubung API)</p>
+  <div class="fixed bottom-5 right-5 z-[9999] pointer-events-auto">
+    <div id="ai-panel" class="hidden mb-3 w-80 sm:w-96 uper-card rounded-2xl overflow-hidden border border-[#0072BC]/30">
+      <div class="px-4 py-3 bg-[#0F2B5B] text-white flex items-center justify-between">
+        <div>
+          <p class="font-heading text-sm font-semibold">Asisten Dirdik AI</p>
+          <p id="ai-status" class="text-xs text-sky-200">Siap terhubung ke AI</p>
+        </div>
+        <button type="button" aria-label="Tutup panel Asisten Dirdik AI" onclick="toggleBot(false)" class="text-white/90 hover:text-white px-2 py-1 rounded">✕</button>
       </div>
-      <button type="button" aria-label="Tutup panel Asisten Dirdik AI" onclick="toggleBot(false)" class="text-white/90 hover:text-white px-2 py-1 rounded">✕</button>
-    </div>
-
-    <div id="ai-messages" class="p-3.5 h-60 overflow-y-auto space-y-2.5 text-sm bg-[#F6F9FC]">
-      <div class="p-3 rounded-xl bg-white border border-slate-200 text-slate-700">
-        Halo! Ketik pertanyaanmu soal Dokkel, legalisir, jadwal UAS, cuti, atau rujukan unit.
+      <div id="ai-messages" class="p-3.5 h-60 overflow-y-auto space-y-2.5 text-sm bg-[#F6F9FC] whitespace-pre-line">
+        <div class="p-3 rounded-xl bg-white border border-slate-200 text-slate-700">Halo! Ketik pertanyaanmu soal Dokkel, legalisir, jadwal UAS, cuti, atau rujukan unit.</div>
       </div>
+      <form id="ai-form" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
+        <label for="ai-input" class="sr-only">Ketik pertanyaan</label>
+        <input id="ai-input" type="text" required autocomplete="off" placeholder="Ketik pertanyaan di sini..." class="flex-1 min-w-0 px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-[#0072BC]">
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#0072BC] hover:bg-[#0F2B5B] text-white text-sm font-medium shrink-0">Kirim</button>
+      </form>
     </div>
-
-    <form id="ai-form" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
-      <label for="ai-input" class="sr-only">Ketik pertanyaan</label>
-      <input
-        id="ai-input"
-        type="text"
-        required
-        autocomplete="off"
-        placeholder="Ketik pertanyaan di sini..."
-        class="flex-1 min-w-0 px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-[#0072BC]"
-      />
-      <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#0072BC] hover:bg-[#0F2B5B] text-white text-sm font-medium shrink-0">
-        Kirim
-      </button>
-    </form>
+    <button type="button" id="ai-toggle-btn" aria-expanded="false" aria-controls="ai-panel" onclick="toggleBot()" class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0F2B5B] hover:bg-[#0072BC] text-white shadow-xl cursor-pointer transition-colors">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#8CC63F]" aria-hidden="true"></span>
+      <span class="text-sm font-medium">Tanya Bot AI</span>
+    </button>
   </div>
 
-  <button type="button" id="ai-toggle-btn" aria-expanded="false" aria-controls="ai-panel" onclick="toggleBot()" class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0F2B5B] hover:bg-[#0072BC] text-white shadow-xl cursor-pointer transition-colors">
-    <span class="w-2.5 h-2.5 rounded-full bg-[#8CC63F]" aria-hidden="true"></span>
-    <span class="text-sm font-medium">Tanya Bot AI</span>
-  </button>
-</div>
-
-<script>
-  // Isi URL backend/worker AI milikmu di sini agar benar-benar nyambung ke AI:
-  // window.DIRDIK_AI_ENDPOINT = "https://worker-kamu.workers.dev/chat";
-  const aiHistory = [];
-
-  function toggleBot(force) {
-    const panel = document.getElementById('ai-panel');
-    const btn = document.getElementById('ai-toggle-btn');
-    const nextHidden = typeof force === 'boolean' ? !force : !panel.classList.contains('hidden');
-    panel.classList.toggle('hidden', nextHidden);
-    btn.setAttribute('aria-expanded', String(!nextHidden));
-    if (!nextHidden) document.getElementById('ai-input')?.focus();
-  }
-
-  function appendBubble(text, isUser) {
-    const box = document.getElementById('ai-messages');
-    const el = document.createElement('div');
-    el.className = isUser
-      ? 'ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white'
-      : 'max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700';
-    el.textContent = text;
-    box.appendChild(el);
-    box.scrollTop = box.scrollHeight;
-    return el;
-  }
-
-  function fallbackFaqAnswer(q) {
-    const s = q.toLowerCase();
-    if (s.includes('dokkel') || s.includes('legalisir') || s.includes('ijazah')) {
-      return 'Estimasi Dokkel/legalisir maksimal 15 hari kerja, penyimpanan maksimal 2 tahun, dan layanan reguler tidak mengirim softfile/scan.';
-    }
-    if (s.includes('kuasa') || s.includes('wakil')) {
-      return 'Pengambilan diwakilkan perlu Surat Kuasa asli bermeterai Rp10.000 & TTD basah (bit.ly/dokumensuratkuasa), fotokopi identitas kedua pihak, dan identitas asli penerima kuasa.';
-    }
-    if (s.includes('uas') || s.includes('nataru') || s.includes('libur')) {
-      return 'UAS dijadwalkan 11–22 Januari 2027 (cek SIUP). Libur/Nataru mengikuti SKB 3 Menteri.';
-    }
-    return 'Mode AI live belum terhubung di halaman ini. Untuk kepastian berkas/jadwal, cek SIUP atau ke Loket Rektorat Lt. 1 (Senin–Jumat, 08.00–16.00 WIB).';
-  }
-
-  document.getElementById('ai-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const input = document.getElementById('ai-input');
-    const q = input.value.trim();
-    if (!q) return;
-
-    appendBubble(q, true);
-    aiHistory.push({ role: 'user', content: q });
-    input.value = '';
-
-    const statusEl = document.getElementById('ai-status');
-    const thinkingEl = appendBubble('Mengetik jawaban...', false);
-
-    if (!window.DIRDIK_AI_ENDPOINT) {
-      statusEl.textContent = 'Mode FAQ lokal (belum terhubung API)';
-      thinkingEl.textContent = fallbackFaqAnswer(q);
-      return;
-    }
-
-    try {
-      statusEl.textContent = 'Menghubungkan ke AI...';
-      const res = await fetch(window.DIRDIK_AI_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: aiHistory.slice(-8) })
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-      const reply = data.reply || data.message || fallbackFaqAnswer(q);
-      thinkingEl.textContent = reply;
-      aiHistory.push({ role: 'assistant', content: reply });
-      statusEl.textContent = 'Terhubung ke AI';
-    } catch (_) {
-      statusEl.textContent = 'Fallback lokal (API gagal)';
-      thinkingEl.textContent = fallbackFaqAnswer(q);
-    }
-  });
-</script>
   <script>
-    <script>
-  window.DIRDIK_AI_ENDPOINT = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
-</script>
-<script src="./script.js?v=20261218-fix1"></script>
-  <script>
-  (function () {
-    const ENDPOINT = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
-    const oldForm = document.getElementById("ai-form");
-    if (!oldForm) return;
+    window.DIRDIK_AI_ENDPOINT = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
+    const aiHistory = [];
 
-    const form = oldForm.cloneNode(true);
-    oldForm.parentNode.replaceChild(form, oldForm);
-
-    const statusEl = document.getElementById("ai-status");
-    if (statusEl) statusEl.textContent = "Siap terhubung ke AI";
-
-    const box = document.getElementById("ai-messages");
-    const history = [];
-
-    function addMsg(text, isUser) {
-      if (!box) return null;
-      const d = document.createElement("div");
-      d.className = isUser
-        ? "ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white whitespace-pre-line"
-        : "max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-pre-line";
-      d.textContent = text;
-      box.appendChild(d);
-      box.scrollTop = box.scrollHeight;
-      return d;
+    function toggleBot(force) {
+      const panel = document.getElementById('ai-panel');
+      const btn = document.getElementById('ai-toggle-btn');
+      const nextHidden = typeof force === 'boolean' ? !force : !panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', nextHidden);
+      btn?.setAttribute('aria-expanded', String(!nextHidden));
+      if (!nextHidden) document.getElementById('ai-input')?.focus();
     }
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = document.getElementById("ai-input");
-      const q = (input?.value || "").trim();
-      if (!q) return;
-      input.value = "";
-
-      addMsg(q, true);
-      history.push({ role: "user", content: q });
-      const loading = addMsg("Sedang mengetik jawaban...", false);
-
-      try {
-        if (statusEl) statusEl.textContent = "Menghubungkan ke AI...";
-        const res = await fetch(ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: q, messages: history.slice(-8) })
-        });
-        const data = await res.json();
-        const reply = data.reply || data.message || "Tidak ada balasan dari server.";
-        if (loading) loading.textContent = reply;
-        history.push({ role: "assistant", content: reply });
-        if (statusEl) statusEl.textContent = res.ok ? "Terhubung ke AI" : "Error HTTP " + res.status;
-      } catch (err) {
-        if (statusEl) statusEl.textContent = "Gagal fetch (CORS/Network)";
-        if (loading) loading.textContent = "Gagal terhubung ke Worker: " + (err?.message || "network error");
+    function openBotWithQuery() {
+      const q = (document.getElementById('hero-search')?.value || '').trim();
+      toggleBot(true);
+      const input = document.getElementById('ai-input');
+      if (input && q) {
+        input.value = q;
+        document.getElementById('ai-form')?.requestSubmit();
       }
-    });
-  })();
-</script>
-  </script>
-  <script>
-  window.addEventListener("load", () => {
-    const ENDPOINT = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
-    const oldForm = document.getElementById("ai-form");
-    const box = document.getElementById("ai-messages");
-    const statusEl = document.getElementById("ai-status");
-
-    if (!oldForm || !box) {
-      console.warn("Elemen #ai-form atau #ai-messages tidak ditemukan.");
-      return;
     }
 
-    const form = oldForm.cloneNode(true);
-    oldForm.replaceWith(form);
-    if (statusEl) statusEl.textContent = "Siap uji Worker";
-
-    const addMsg = (text, isUser) => {
-      const el = document.createElement("div");
+    function appendBubble(text, isUser) {
+      const box = document.getElementById('ai-messages');
+      const el = document.createElement('div');
       el.className = isUser
-        ? "ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white whitespace-pre-line"
-        : "max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-pre-line";
+        ? 'ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white whitespace-pre-line'
+        : 'max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-pre-line';
       el.textContent = text;
       box.appendChild(el);
       box.scrollTop = box.scrollHeight;
       return el;
-    };
+    }
 
-    form.addEventListener("submit", async (e) => {
+    document.getElementById('ai-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const input = document.getElementById("ai-input");
-      const q = (input?.value || "").trim();
+      const input = document.getElementById('ai-input');
+      const q = (input?.value || '').trim();
       if (!q) return;
-      input.value = "";
-
-      addMsg(q, true);
-      const loading = addMsg("Mengirim ke Worker...", false);
-
+      input.value = '';
+      appendBubble(q, true);
+      aiHistory.push({ role: 'user', content: q });
+      const statusEl = document.getElementById('ai-status');
+      const thinkingEl = appendBubble('Sedang mengetik jawaban...', false);
       try {
-        const res = await fetch(ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: q })
+        if (statusEl) statusEl.textContent = 'Menghubungkan ke AI...';
+        const res = await fetch(window.DIRDIK_AI_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: q, messages: aiHistory.slice(-8) })
         });
-        const raw = await res.text();
-        if (statusEl) statusEl.textContent = `HTTP ${res.status}`;
-        let reply = raw;
-        try {
-          const json = JSON.parse(raw);
-          reply = json.reply || json.message || json.error || raw;
-        } catch (_) {}
-        loading.textContent = reply || "(Respons kosong)";
+        const data = await res.json();
+        const reply = data.reply || data.message || 'Tidak ada balasan dari server.';
+        thinkingEl.textContent = reply;
+        aiHistory.push({ role: 'assistant', content: reply });
+        if (statusEl) statusEl.textContent = res.ok ? 'Terhubung ke AI' : 'Error HTTP ' + res.status;
       } catch (err) {
-        if (statusEl) statusEl.textContent = "Fetch gagal";
-        loading.textContent = `Error: ${err?.name || "Error"} — ${err?.message || "gagal terhubung"}`;
+        if (statusEl) statusEl.textContent = 'Gagal terhubung';
+        thinkingEl.textContent = 'Gagal terhubung ke layanan AI. Silakan hubungi Loket Dirdik (Gedung Rektorat Lt. 1, Senin–Jumat 08.00–16.00 WIB).';
       }
     });
-  });
-</script>
+  </script>
 </body></html>
