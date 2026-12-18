@@ -1,4 +1,4 @@
-const AI_BOT_URL = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
+const AI_BOT_URL = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev/";
 
 const servicesData = [
   {
