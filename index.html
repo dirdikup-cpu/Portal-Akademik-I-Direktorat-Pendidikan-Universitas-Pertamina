@@ -378,5 +378,62 @@
   window.DIRDIK_AI_ENDPOINT = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
 </script>
 <script src="./script.js?v=20261218-fix1"></script>
+  <script>
+  (function () {
+    const ENDPOINT = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
+    const oldForm = document.getElementById("ai-form");
+    if (!oldForm) return;
+
+    const form = oldForm.cloneNode(true);
+    oldForm.parentNode.replaceChild(form, oldForm);
+
+    const statusEl = document.getElementById("ai-status");
+    if (statusEl) statusEl.textContent = "Siap terhubung ke AI";
+
+    const box = document.getElementById("ai-messages");
+    const history = [];
+
+    function addMsg(text, isUser) {
+      if (!box) return null;
+      const d = document.createElement("div");
+      d.className = isUser
+        ? "ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white whitespace-pre-line"
+        : "max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-pre-line";
+      d.textContent = text;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+      return d;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("ai-input");
+      const q = (input?.value || "").trim();
+      if (!q) return;
+      input.value = "";
+
+      addMsg(q, true);
+      history.push({ role: "user", content: q });
+      const loading = addMsg("Sedang mengetik jawaban...", false);
+
+      try {
+        if (statusEl) statusEl.textContent = "Menghubungkan ke AI...";
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: q, messages: history.slice(-8) })
+        });
+        const data = await res.json();
+        const reply = data.reply || data.message || "Tidak ada balasan dari server.";
+        if (loading) loading.textContent = reply;
+        history.push({ role: "assistant", content: reply });
+        if (statusEl) statusEl.textContent = res.ok ? "Terhubung ke AI" : "Error HTTP " + res.status;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Gagal fetch (CORS/Network)";
+        if (loading) loading.textContent = "Gagal terhubung ke Worker: " + (err?.message || "network error");
+      }
+    });
+  })();
+</script>
   </script>
 </body></html>
