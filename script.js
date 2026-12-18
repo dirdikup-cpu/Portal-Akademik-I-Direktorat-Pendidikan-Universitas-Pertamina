@@ -1,4 +1,5 @@
-const AI_BOT_URL = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev/";
+const AI_BOT_URL = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
+window.DIRDIK_AI_ENDPOINT = AI_BOT_URL;
 
 const servicesData = [
   {
@@ -100,6 +101,7 @@ const quickGuides = [
 
 let activeServiceCategory = "Semua";
 let activeFaqTopic = "Semua";
+const aiHistory = [];
 
 function onClick(id, handler) {
   const el = document.getElementById(id);
@@ -122,7 +124,7 @@ function openDrawer() {
   panel.classList.add("open");
   panel.setAttribute("aria-hidden", "false");
   if (btn) btn.setAttribute("aria-expanded", "true");
-  document.getElementById("ai-input")?.focus() || document.getElementById("chat-input")?.focus();
+  (document.getElementById("ai-input") || document.getElementById("chat-input"))?.focus();
 }
 
 function closeDrawer() {
@@ -150,8 +152,8 @@ function appendChat(text, sender = "bot") {
   const div = document.createElement("div");
   if (box.id === "ai-messages") {
     div.className = sender === "user"
-      ? "ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white"
-      : "max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700";
+      ? "ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white whitespace-pre-line"
+      : "max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-pre-line";
   } else {
     div.className = `chat-msg ${sender}`;
   }
@@ -180,21 +182,24 @@ function fallbackReply(question) {
 
 async function replyBot(question) {
   const statusEl = document.getElementById("ai-status");
-  if (!AI_BOT_URL) {
+  const endpoint = window.DIRDIK_AI_ENDPOINT || AI_BOT_URL;
+  if (!endpoint) {
     if (statusEl) statusEl.textContent = "Mode FAQ lokal";
     return fallbackReply(question);
   }
   try {
     if (statusEl) statusEl.textContent = "Menghubungkan ke AI...";
-    const res = await fetch(AI_BOT_URL, {
+    const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: question })
+      body: JSON.stringify({ message: question, messages: aiHistory.slice(-8) })
     });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
+    const reply = data.reply || data.message;
+    if (!reply) throw new Error("Empty reply");
     if (statusEl) statusEl.textContent = "Terhubung ke AI";
-    return data.reply || data.message || fallbackReply(question);
+    return reply;
   } catch (_) {
     if (statusEl) statusEl.textContent = "Fallback lokal (cek CORS/Worker)";
     return fallbackReply(question);
@@ -203,6 +208,7 @@ async function replyBot(question) {
 
 async function handleUserQuestion(question) {
   appendChat(question, "user");
+  aiHistory.push({ role: "user", content: question });
   const loadingBubble = appendChat("Sedang mengetik jawaban...", "bot");
   const answer = await replyBot(question);
   if (loadingBubble) {
@@ -212,6 +218,7 @@ async function handleUserQuestion(question) {
   } else {
     appendChat(answer, "bot");
   }
+  aiHistory.push({ role: "assistant", content: answer });
 }
 
 function renderServices(keyword = "") {
@@ -310,7 +317,8 @@ document.addEventListener("DOMContentLoaded", () => {
   onClick("footer-hotline-btn", openDrawer);
 
   const form = document.getElementById("ai-form") || document.getElementById("chat-form");
-  if (form) {
+  if (form && !form.dataset.bound) {
+    form.dataset.bound = "true";
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = document.getElementById("ai-input") || document.getElementById("chat-input");
@@ -327,6 +335,11 @@ document.addEventListener("DOMContentLoaded", () => {
       renderServices(e.target.value);
       renderFaq(e.target.value);
     });
+  }
+
+  const statusEl = document.getElementById("ai-status");
+  if (statusEl && (window.DIRDIK_AI_ENDPOINT || AI_BOT_URL)) {
+    statusEl.textContent = "Siap terhubung ke AI";
   }
 
   renderServices();
