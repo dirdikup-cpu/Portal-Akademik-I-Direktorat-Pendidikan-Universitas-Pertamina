@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kalender Akademik &amp; UAS — Portal Akademik Dirdik UPER</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #F6F9FC; color: #1E293B; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Inter', sans-serif; background-color: #F6F9FC; color: #1E293B; overflow-x: hidden; }
     h1, h2, h3, .font-heading { font-family: 'Poppins', sans-serif; letter-spacing: -0.02em; }
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
     .uper-card { background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 16px -6px rgba(15, 43, 91, 0.08); }
@@ -16,54 +19,66 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
-  <div class="h-1.5 w-full grid grid-cols-3 sticky top-0 z-50">
-    <div class="bg-[#E11D2A]"></div><div class="bg-[#0072BC]"></div><div class="bg-[#8CC63F]"></div>
+  <div class="h-1.5 w-full grid grid-cols-3 sticky top-0 z-50" aria-hidden="true">
+    <div class="bg-[#E11D2A]"></div>
+    <div class="bg-[#0072BC]"></div>
+    <div class="bg-[#8CC63F]"></div>
   </div>
 
   <header class="sticky top-1.5 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <img src="assets/universitas-pertamina-logo.png" alt="Logo Universitas Pertamina" class="h-9 w-auto object-contain shrink-0" onerror="this.style.display='none'; document.getElementById('logo-fb').classList.remove('hidden');" />
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+        <img
+          src="./assets/universitas-pertamina-logo.png"
+          alt="Logo Universitas Pertamina"
+          class="h-9 w-9 rounded-lg object-contain shrink-0 bg-white border border-slate-200 p-0.5"
+          onerror="this.style.display='none'; document.getElementById('logo-fb').classList.remove('hidden');"
+        >
         <span id="logo-fb" class="hidden w-9 h-9 rounded-lg bg-[#0F2B5B] text-white font-heading font-bold flex items-center justify-center shrink-0">UP</span>
         <div class="min-w-0">
           <p class="font-heading text-sm sm:text-base font-bold text-[#0F2B5B] truncate">Direktorat Pendidikan — Portal Akademik</p>
           <p class="text-[11px] text-slate-500 hidden sm:block">Kalender, Jadwal UAS &amp; Masa Studi</p>
         </div>
-      </div>
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
-        <span class="px-3.5 py-2 rounded-lg text-slate-500">Beranda</span>
-        <span class="px-3.5 py-2 rounded-lg text-slate-500">Dokkel &amp; Legalisir</span>
-        <span class="px-3.5 py-2 rounded-lg bg-[#0F2B5B] text-white">Kalender</span>
-        <span class="px-3.5 py-2 rounded-lg text-slate-500">Loket &amp; Rujukan</span>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="./index.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Beranda</a>
+        <a href="./dokkel.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Dokkel &amp; Legalisir</a>
+        <a href="./kalender.html" aria-current="page" class="px-3.5 py-2 rounded-lg bg-[#0F2B5B] text-white">Kalender</a>
+        <a href="./loket.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Loket &amp; Rujukan</a>
       </nav>
-      <button type="button" onclick="toggleBot(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#E11D2A] hover:bg-[#C41622] text-white text-xs sm:text-sm font-medium shrink-0">
-        <span class="material-symbols-outlined text-base">support_agent</span><span>Hotline / Bantuan</span>
+
+      <button type="button" onclick="toggleBot(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#E11D2A] hover:bg-[#C41622] text-white text-xs sm:text-sm font-medium shrink-0 transition-colors">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">support_agent</span>
+        <span>Hotline / Bantuan</span>
       </button>
     </div>
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
-    <p class="text-xs font-medium text-slate-500">Portal Akademik / <span class="text-[#0F2B5B] font-semibold">Kalender Akademik &amp; UAS</span></p>
+    <p class="text-xs font-medium text-slate-500">
+      <a href="./index.html" class="hover:underline">Portal Akademik</a> / <span class="text-[#0F2B5B] font-semibold">Kalender Akademik &amp; UAS</span>
+    </p>
 
     <section class="uper-hero-blue text-white rounded-2xl p-6 sm:p-8 shadow-sm">
       <div class="grid lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-8 space-y-3">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-medium">
-            <span class="w-2 h-2 rounded-full bg-[#8CC63F]"></span> KALENDER &amp; PERKULIAHAN
+            <span class="w-2 h-2 rounded-full bg-[#8CC63F]" aria-hidden="true"></span> KALENDER &amp; PERKULIAHAN
           </span>
-          <h1 class="text-2xl sm:text-3xl font-bold">Jadwal UAS, Ketentuan Libur, Cuti &amp; Masa Studi</h1>
-          <p class="text-sm sm:text-base text-sky-100">Rujukan jadwal Ujian Akhir Semester, penyesuaian hari libur/cuti bersama sesuai SKB 3 Menteri, aturan KSM &amp; presensi, serta batas masa studi S1.</p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-balance">Jadwal UAS, Ketentuan Libur, Cuti &amp; Masa Studi</h1>
+          <p class="text-sm sm:text-base text-sky-100 text-pretty">Rujukan jadwal Ujian Akhir Semester, penyesuaian hari libur/cuti bersama sesuai SKB 3 Menteri, aturan KSM &amp; presensi, serta batas masa studi S1.</p>
         </div>
         <div class="lg:col-span-4 grid grid-cols-2 gap-3 text-sm">
-          <div class="bg-white/10 border border-white/20 rounded-xl p-3.5">
-            <p class="text-[11px] text-sky-200">Periode UAS</p>
-            <p class="font-bold text-base mt-0.5">11–22 Jan 2027</p>
-            <p class="text-[11px] text-sky-200">Pantau di SIUP</p>
+          <div class="bg-[#0F2B5B]/45 border border-white/20 rounded-xl p-3.5">
+            <p class="text-[11px] text-sky-100">Periode UAS</p>
+            <p class="font-bold text-base mt-0.5 tabular-nums">11–22 Jan 2027</p>
+            <p class="text-[11px] text-sky-100">Pantau di SIUP</p>
           </div>
-          <div class="bg-white/10 border border-white/20 rounded-xl p-3.5">
-            <p class="text-[11px] text-sky-200">Masa Studi S1</p>
-            <p class="font-bold text-base mt-0.5">8 / 16 Sem</p>
-            <p class="text-[11px] text-sky-200">Normal / Maks.</p>
+          <div class="bg-[#0F2B5B]/45 border border-white/20 rounded-xl p-3.5">
+            <p class="text-[11px] text-sky-100">Masa Studi S1</p>
+            <p class="font-bold text-base mt-0.5 tabular-nums">8 / 16 Sem</p>
+            <p class="text-[11px] text-sky-100">Normal / Maks.</p>
           </div>
         </div>
       </div>
@@ -99,7 +114,7 @@
               </tr>
               <tr>
                 <td class="py-3 pr-3 font-semibold text-[#0F2B5B]">Perkiraan Lulus</td>
-                <td class="py-3 pl-3">Surat keterangan perkiraan lulus normal (expected graduation date).</td>
+                <td class="py-3 px-3">Surat keterangan perkiraan lulus normal (expected graduation date).</td>
                 <td class="py-3 pl-3">Admin Fakultas</td>
               </tr>
             </tbody>
@@ -110,11 +125,11 @@
       <div class="lg:col-span-5 space-y-4">
         <div class="uper-card rounded-2xl p-6 border-t-4 border-t-[#0072BC] space-y-2">
           <h2 class="font-heading text-base font-bold text-[#0F2B5B]">Cuti Akademik &amp; Administrasi</h2>
-          <p class="text-xs text-slate-600 leading-relaxed">Dikoordinasikan melalui Admin Prodi dengan mengikuti tenggat pengajuan serta ketentuan pembayaran/administrasi di SIUP.</p>
+          <p class="text-xs text-slate-600 leading-relaxed text-pretty">Dikoordinasikan melalui Admin Prodi dengan mengikuti tenggat pengajuan serta ketentuan pembayaran/administrasi di SIUP.</p>
         </div>
         <div class="uper-card rounded-2xl p-6 border-t-4 border-t-amber-500 space-y-2">
           <h2 class="font-heading text-base font-bold text-[#0F2B5B]">Peninjauan Kasus &amp; Eskalasi</h2>
-          <p class="text-xs text-slate-600 leading-relaxed">Kebijakan khusus atau eskalasi lintas unit maupun ke LLDIKTI memerlukan koordinasi lanjutan tanpa estimasi waktu tetap di luar ketentuan resmi.</p>
+          <p class="text-xs text-slate-600 leading-relaxed text-pretty">Kebijakan khusus atau eskalasi lintas unit maupun ke LLDIKTI memerlukan koordinasi lanjutan tanpa estimasi waktu tetap di luar ketentuan resmi.</p>
         </div>
       </div>
     </section>
@@ -126,19 +141,87 @@
         <p class="font-heading font-semibold text-[#0F2B5B]">Direktorat Pendidikan — Universitas Pertamina</p>
         <p class="text-sm text-slate-600 mt-1">Gedung Rektorat Lt. 1 • Senin–Jumat 08.00–16.00 WIB</p>
       </div>
-      <button type="button" onclick="toggleBot(true)" class="px-4 py-2.5 rounded-full bg-[#0F2B5B] text-white text-sm font-medium self-start lg:self-auto">Hotline / Bantuan</button>
+      <button type="button" onclick="toggleBot(true)" class="px-4 py-2.5 rounded-full bg-[#0F2B5B] hover:bg-[#0072BC] text-white text-sm font-medium self-start lg:self-auto transition-colors">Hotline / Bantuan</button>
     </div>
   </footer>
 
   <div class="fixed bottom-5 right-5 z-[9999] pointer-events-auto">
     <div id="ai-panel" class="hidden mb-3 w-80 sm:w-96 uper-card rounded-2xl overflow-hidden border border-[#0072BC]/30">
-      <div class="px-4 py-3 bg-[#0F2B5B] text-white flex items-center justify-between"><p class="font-heading text-sm font-semibold">Asisten Dirdik AI</p><button type="button" onclick="toggleBot(false)">✕</button></div>
-      <div class="p-4 text-sm text-slate-700 bg-[#F6F9FC]">Tanyakan jadwal UAS 11–22 Jan 2027, Nataru, KSM, atau cuti akademik.</div>
+      <div class="px-4 py-3 bg-[#0F2B5B] text-white flex items-center justify-between">
+        <div>
+          <p class="font-heading text-sm font-semibold">Asisten Dirdik AI</p>
+          <p id="ai-status" class="text-[11px] text-sky-200">Siap terhubung ke AI</p>
+        </div>
+        <button type="button" aria-label="Tutup panel Asisten Dirdik AI" onclick="toggleBot(false)" class="text-white/90 hover:text-white px-2 py-1 rounded">✕</button>
+      </div>
+      <div id="ai-messages" class="p-3 h-60 overflow-y-auto space-y-2 text-xs bg-[#F6F9FC] whitespace-pre-line">
+        <div class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700">Tanyakan jadwal UAS 11–22 Jan 2027, Nataru, KSM, atau cuti akademik.</div>
+      </div>
+      <form id="ai-form" class="p-2.5 bg-white border-t border-slate-200 flex gap-2">
+        <label for="ai-input" class="sr-only">Ketik pertanyaan</label>
+        <input id="ai-input" type="text" required autocomplete="off" placeholder="Ketik pertanyaan..." class="flex-1 min-w-0 text-xs rounded-lg border-slate-300 focus:border-[#0072BC] focus:ring-[#0072BC]">
+        <button type="submit" class="px-3 py-2 rounded-lg bg-[#0F2B5B] hover:bg-[#0072BC] text-white text-xs font-medium shrink-0">Kirim</button>
+      </form>
     </div>
-    <button type="button" onclick="toggleBot()" class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0F2B5B] hover:bg-[#0072BC] text-white shadow-xl">
-      <span class="w-2.5 h-2.5 rounded-full bg-[#8CC63F]"></span><span class="text-sm font-medium">Tanya Bot AI</span>
+    <button type="button" id="ai-toggle-btn" aria-expanded="false" aria-controls="ai-panel" onclick="toggleBot()" class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0F2B5B] hover:bg-[#0072BC] text-white shadow-xl cursor-pointer transition-colors">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#8CC63F]" aria-hidden="true"></span>
+      <span class="text-sm font-medium">Tanya Bot AI</span>
     </button>
   </div>
-  <script>function toggleBot(f){const p=document.getElementById('ai-panel');typeof f==='boolean'?p.classList.toggle('hidden',!f):p.classList.toggle('hidden');}</script>
+
+  <script>
+    window.DIRDIK_AI_ENDPOINT = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
+    const aiHistory = [];
+
+    function toggleBot(force) {
+      const panel = document.getElementById('ai-panel');
+      const btn = document.getElementById('ai-toggle-btn');
+      const nextHidden = typeof force === 'boolean' ? !force : !panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', nextHidden);
+      btn?.setAttribute('aria-expanded', String(!nextHidden));
+      if (!nextHidden) document.getElementById('ai-input')?.focus();
+    }
+
+    function appendBubble(text, isUser) {
+      const box = document.getElementById('ai-messages');
+      const el = document.createElement('div');
+      el.className = isUser
+        ? 'ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white whitespace-pre-line'
+        : 'max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-pre-line';
+      el.textContent = text;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+      return el;
+    }
+
+    document.getElementById('ai-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      const q = (input?.value || '').trim();
+      if (!q) return;
+      input.value = '';
+      appendBubble(q, true);
+      aiHistory.push({ role: 'user', content: q });
+      const statusEl = document.getElementById('ai-status');
+      const thinkingEl = appendBubble('Sedang mengetik jawaban...', false);
+
+      try {
+        if (statusEl) statusEl.textContent = 'Menghubungkan ke AI...';
+        const res = await fetch(window.DIRDIK_AI_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: q, messages: aiHistory.slice(-8) })
+        });
+        const data = await res.json();
+        const reply = data.reply || data.message || 'Tidak ada balasan dari server.';
+        thinkingEl.textContent = reply;
+        aiHistory.push({ role: 'assistant', content: reply });
+        if (statusEl) statusEl.textContent = res.ok ? 'Terhubung ke AI' : 'Error HTTP ' + res.status;
+      } catch (_) {
+        if (statusEl) statusEl.textContent = 'Gagal terhubung';
+        thinkingEl.textContent = 'Gagal terhubung ke layanan AI. Silakan hubungi Loket Dirdik (Gedung Rektorat Lt. 1, Senin–Jumat 08.00–16.00 WIB).';
+      }
+    });
+  </script>
 </body>
 </html>
