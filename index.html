@@ -436,4 +436,62 @@
   })();
 </script>
   </script>
+  <script>
+  window.addEventListener("load", () => {
+    const ENDPOINT = "https://wild-pine-b3bchotlinedirdik.dirdik-up.workers.dev";
+    const oldForm = document.getElementById("ai-form");
+    const box = document.getElementById("ai-messages");
+    const statusEl = document.getElementById("ai-status");
+
+    if (!oldForm || !box) {
+      console.warn("Elemen #ai-form atau #ai-messages tidak ditemukan.");
+      return;
+    }
+
+    const form = oldForm.cloneNode(true);
+    oldForm.replaceWith(form);
+    if (statusEl) statusEl.textContent = "Siap uji Worker";
+
+    const addMsg = (text, isUser) => {
+      const el = document.createElement("div");
+      el.className = isUser
+        ? "ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white whitespace-pre-line"
+        : "max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-pre-line";
+      el.textContent = text;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+      return el;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("ai-input");
+      const q = (input?.value || "").trim();
+      if (!q) return;
+      input.value = "";
+
+      addMsg(q, true);
+      const loading = addMsg("Mengirim ke Worker...", false);
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: q })
+        });
+        const raw = await res.text();
+        if (statusEl) statusEl.textContent = `HTTP ${res.status}`;
+        let reply = raw;
+        try {
+          const json = JSON.parse(raw);
+          reply = json.reply || json.message || json.error || raw;
+        } catch (_) {}
+        loading.textContent = reply || "(Respons kosong)";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Fetch gagal";
+        loading.textContent = `Error: ${err?.name || "Error"} — ${err?.message || "gagal terhubung"}`;
+      }
+    });
+  });
+</script>
 </body></html>
