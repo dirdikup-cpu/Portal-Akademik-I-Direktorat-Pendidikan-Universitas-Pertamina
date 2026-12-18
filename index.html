@@ -152,42 +152,64 @@
     </section>
 
     <!-- 3. Pengumuman & Agenda Akademik + Ketentuan Penting -->
-    <section class="grid lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-7 uper-card rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="font-heading text-lg font-bold text-[#0F2B5B]">Agenda &amp; Ketentuan Terkini</h2>
-          <a href="../kalender-akademik-portal/KalenderAkademikPortal.html" class="text-xs font-semibold text-[#0072BC] hover:underline">Lihat semua</a>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <!-- Kolom Kiri: Agenda & Ketentuan Terkini -->
+  <div class="lg:col-span-7 uper-card rounded-2xl p-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-heading text-lg font-bold text-[#0F2B5B]">Agenda &amp; Ketentuan Terkini</h2>
+      <a href="kalender.html" class="text-xs font-semibold text-[#0072BC] hover:underline">Lihat semua</a>
+    </div>
+    <div class="divide-y divide-slate-200 text-sm">
+      <div class="py-3 first:pt-0 flex items-start gap-3.5">
+        <span class="w-16 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">UAS</span>
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold text-[#0F2B5B]">Ujian Akhir Semester (11–22 Januari 2027)</p>
+          <p class="text-slate-600 text-xs mt-0.5">Pantau jadwal per mata kuliah dan ruang ujian secara berkala melalui SIUP.</p>
         </div>
-       <div class="divide-y divide-slate-200 text-sm">
-  <div class="py-3 first:pt-0 flex items-start gap-3.5">
-    <span class="w-16 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">UAS</span>
-    <div class="min-w-0 flex-1">
-      <p class="font-semibold text-[#0F2B5B]">Ujian Akhir Semester (11–22 Januari 2027)</p>
-      <p class="text-slate-600 text-xs mt-0.5">Pantau jadwal per mata kuliah dan ruang ujian secara berkala melalui SIUP.</p>
+      </div>
+      <div class="py-3 flex items-start gap-3.5">
+        <span class="w-16 py-1 rounded-lg bg-sky-50 text-[#0072BC] text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">Nataru</span>
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold text-[#0F2B5B]">Penyesuaian Perkuliahan Akhir Tahun</p>
+          <p class="text-slate-600 text-xs mt-0.5">Mengikuti SKB 3 Menteri (24 Des cuti bersama, 25 Des &amp; 1 Jan libur nasional, 28–31 Des dialihkan/daring).</p>
+        </div>
+      </div>
+      <div class="py-3 flex items-start gap-3.5">
+        <span class="w-16 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">Dokkel</span>
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold text-[#0F2B5B]">Batas Penyimpanan &amp; Keamanan Data</p>
+          <p class="text-slate-600 text-xs mt-0.5">Penyimpanan maksimal 2 tahun dan layanan reguler tidak menyediakan pengiriman softfile/scan.</p>
+        </div>
+      </div>
+      <div class="py-3 last:pb-0 flex items-start gap-3.5">
+        <span class="w-16 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">S1</span>
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold text-[#0F2B5B]">Masa Studi Normal &amp; Maksimal</p>
+          <p class="text-slate-600 text-xs mt-0.5">Normal 8 semester dan maksimal 16 semester (8 tahun) sesuai Peraturan Akademik.</p>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="py-3 flex items-start gap-3.5">
-    <span class="w-16 py-1 rounded-lg bg-sky-50 text-[#0072BC] text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">Nataru</span>
-    <div class="min-w-0 flex-1">
-      <p class="font-semibold text-[#0F2B5B]">Penyesuaian Perkuliahan Akhir Tahun</p>
-      <p class="text-slate-600 text-xs mt-0.5">Mengikuti SKB 3 Menteri (24 Des cuti bersama, 25 Des &amp; 1 Jan libur nasional, 28–31 Des dialihkan/daring).</p>
+
+  <!-- Kolom Kanan: Direktori Rujukan Unit -->
+  <div class="lg:col-span-5 uper-card rounded-2xl p-6 space-y-4">
+    <h2 class="font-heading text-lg font-bold text-[#0F2B5B]">Direktori Rujukan Unit</h2>
+    <div class="space-y-3 text-sm">
+      <div class="p-3.5 rounded-xl bg-[#F6F9FC] border border-slate-200 border-l-4 border-l-[#0072BC]">
+        <p class="font-semibold text-[#0F2B5B]">Helpdesk &amp; SIUP</p>
+        <p class="text-xs text-slate-600 mt-0.5">Layanan daring, administrasi/pembayaran, dan pemantauan jadwal kuliah &amp; UAS.</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#F6F9FC] border border-slate-200 border-l-4 border-l-amber-500">
+        <p class="font-semibold text-[#0F2B5B]">Admin Prodi &amp; Fakultas</p>
+        <p class="text-xs text-slate-600 mt-0.5">Koordinasi cuti akademik, KSM, dan surat keterangan perkiraan lulus normal.</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#F6F9FC] border border-slate-200 border-l-4 border-l-[#8CC63F]">
+        <p class="font-semibold text-[#0F2B5B]">Kemahasiswaan, PMB &amp; TIK</p>
+        <p class="text-xs text-slate-600 mt-0.5">Beasiswa/kemahasiswaan, penerimaan mahasiswa baru, atau kendala teknis sistem.</p>
+      </div>
     </div>
   </div>
-  <div class="py-3 flex items-start gap-3.5">
-    <span class="w-16 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">Dokkel</span>
-    <div class="min-w-0 flex-1">
-      <p class="font-semibold text-[#0F2B5B]">Batas Penyimpanan &amp; Keamanan Data</p>
-      <p class="text-slate-600 text-xs mt-0.5">Penyimpanan maksimal 2 tahun dan layanan reguler tidak menyediakan pengiriman softfile/scan.</p>
-    </div>
-  </div>
-  <div class="py-3 last:pb-0 flex items-start gap-3.5">
-    <span class="w-16 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold shrink-0 inline-flex items-center justify-center text-center">S1</span>
-    <div class="min-w-0 flex-1">
-      <p class="font-semibold text-[#0F2B5B]">Masa Studi Normal &amp; Maksimal</p>
-      <p class="text-slate-600 text-xs mt-0.5">Normal 8 semester dan maksimal 16 semester (8 tahun) sesuai Peraturan Akademik.</p>
-    </div>
-  </div>
-</div>
+</section>
 
       <div class="lg:col-span-5 uper-card rounded-2xl p-6 space-y-4">
         <h2 class="font-heading text-lg font-bold text-[#0F2B5B]">Direktori Rujukan Unit</h2>
