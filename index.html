@@ -257,25 +257,122 @@
   </footer>
 
   <!-- GLOBAL BOT AI WIDGET -->
-  <div class="fixed bottom-5 right-5 z-[9999] pointer-events-auto">
-    <div id="ai-panel" class="hidden mb-3 w-80 sm:w-96 uper-card rounded-2xl overflow-hidden border border-[#0072BC]/30">
-      <div class="px-4 py-3 bg-[#0F2B5B] text-white flex items-center justify-between">
-        <div>
-          <p class="font-heading text-sm font-semibold">Asisten Dirdik AI</p>
-          <p class="text-xs text-sky-200">Aktif di semua halaman</p>
-        </div>
-        <button type="button" aria-label="Tutup panel Asisten Dirdik AI" onclick="toggleBot(false)" class="text-white/90 hover:text-white px-2 py-1 rounded">✕</button>
+<div class="fixed bottom-5 right-5 z-[9999] pointer-events-auto">
+  <div id="ai-panel" class="hidden mb-3 w-80 sm:w-96 uper-card rounded-2xl overflow-hidden border border-[#0072BC]/30">
+    <div class="px-4 py-3 bg-[#0F2B5B] text-white flex items-center justify-between">
+      <div>
+        <p class="font-heading text-sm font-semibold">Asisten Dirdik AI</p>
+        <p id="ai-status" class="text-xs text-sky-200">Mode FAQ lokal (belum terhubung API)</p>
       </div>
-      <div class="p-4 text-sm text-slate-700 bg-[#F6F9FC]">
-        Halo! Tanyakan seputar Dokkel, legalisir, jadwal UAS, cuti, atau rujukan unit Dirdik.
+      <button type="button" aria-label="Tutup panel Asisten Dirdik AI" onclick="toggleBot(false)" class="text-white/90 hover:text-white px-2 py-1 rounded">✕</button>
+    </div>
+
+    <div id="ai-messages" class="p-3.5 h-60 overflow-y-auto space-y-2.5 text-sm bg-[#F6F9FC]">
+      <div class="p-3 rounded-xl bg-white border border-slate-200 text-slate-700">
+        Halo! Ketik pertanyaanmu soal Dokkel, legalisir, jadwal UAS, cuti, atau rujukan unit.
       </div>
     </div>
-    <button type="button" aria-expanded="false" aria-controls="ai-panel" onclick="toggleBot()" class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0F2B5B] hover:bg-[#0072BC] text-white shadow-xl cursor-pointer transition-colors">
-      <span class="w-2.5 h-2.5 rounded-full bg-[#8CC63F]" aria-hidden="true"></span>
-      <span class="text-sm font-medium">Tanya Bot AI</span>
-    </button>
+
+    <form id="ai-form" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
+      <label for="ai-input" class="sr-only">Ketik pertanyaan</label>
+      <input
+        id="ai-input"
+        type="text"
+        required
+        autocomplete="off"
+        placeholder="Ketik pertanyaan di sini..."
+        class="flex-1 min-w-0 px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-[#0072BC]"
+      />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#0072BC] hover:bg-[#0F2B5B] text-white text-sm font-medium shrink-0">
+        Kirim
+      </button>
+    </form>
   </div>
 
+  <button type="button" id="ai-toggle-btn" aria-expanded="false" aria-controls="ai-panel" onclick="toggleBot()" class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0F2B5B] hover:bg-[#0072BC] text-white shadow-xl cursor-pointer transition-colors">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#8CC63F]" aria-hidden="true"></span>
+    <span class="text-sm font-medium">Tanya Bot AI</span>
+  </button>
+</div>
+
+<script>
+  // Isi URL backend/worker AI milikmu di sini agar benar-benar nyambung ke AI:
+  // window.DIRDIK_AI_ENDPOINT = "https://worker-kamu.workers.dev/chat";
+  const aiHistory = [];
+
+  function toggleBot(force) {
+    const panel = document.getElementById('ai-panel');
+    const btn = document.getElementById('ai-toggle-btn');
+    const nextHidden = typeof force === 'boolean' ? !force : !panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', nextHidden);
+    btn.setAttribute('aria-expanded', String(!nextHidden));
+    if (!nextHidden) document.getElementById('ai-input')?.focus();
+  }
+
+  function appendBubble(text, isUser) {
+    const box = document.getElementById('ai-messages');
+    const el = document.createElement('div');
+    el.className = isUser
+      ? 'ml-auto max-w-[85%] px-3 py-2 rounded-xl bg-[#0F2B5B] text-white'
+      : 'max-w-[90%] px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700';
+    el.textContent = text;
+    box.appendChild(el);
+    box.scrollTop = box.scrollHeight;
+    return el;
+  }
+
+  function fallbackFaqAnswer(q) {
+    const s = q.toLowerCase();
+    if (s.includes('dokkel') || s.includes('legalisir') || s.includes('ijazah')) {
+      return 'Estimasi Dokkel/legalisir maksimal 15 hari kerja, penyimpanan maksimal 2 tahun, dan layanan reguler tidak mengirim softfile/scan.';
+    }
+    if (s.includes('kuasa') || s.includes('wakil')) {
+      return 'Pengambilan diwakilkan perlu Surat Kuasa asli bermeterai Rp10.000 & TTD basah (bit.ly/dokumensuratkuasa), fotokopi identitas kedua pihak, dan identitas asli penerima kuasa.';
+    }
+    if (s.includes('uas') || s.includes('nataru') || s.includes('libur')) {
+      return 'UAS dijadwalkan 11–22 Januari 2027 (cek SIUP). Libur/Nataru mengikuti SKB 3 Menteri.';
+    }
+    return 'Mode AI live belum terhubung di halaman ini. Untuk kepastian berkas/jadwal, cek SIUP atau ke Loket Rektorat Lt. 1 (Senin–Jumat, 08.00–16.00 WIB).';
+  }
+
+  document.getElementById('ai-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('ai-input');
+    const q = input.value.trim();
+    if (!q) return;
+
+    appendBubble(q, true);
+    aiHistory.push({ role: 'user', content: q });
+    input.value = '';
+
+    const statusEl = document.getElementById('ai-status');
+    const thinkingEl = appendBubble('Mengetik jawaban...', false);
+
+    if (!window.DIRDIK_AI_ENDPOINT) {
+      statusEl.textContent = 'Mode FAQ lokal (belum terhubung API)';
+      thinkingEl.textContent = fallbackFaqAnswer(q);
+      return;
+    }
+
+    try {
+      statusEl.textContent = 'Menghubungkan ke AI...';
+      const res = await fetch(window.DIRDIK_AI_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: aiHistory.slice(-8) })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const reply = data.reply || data.message || fallbackFaqAnswer(q);
+      thinkingEl.textContent = reply;
+      aiHistory.push({ role: 'assistant', content: reply });
+      statusEl.textContent = 'Terhubung ke AI';
+    } catch (_) {
+      statusEl.textContent = 'Fallback lokal (API gagal)';
+      thinkingEl.textContent = fallbackFaqAnswer(q);
+    }
+  });
+</script>
   <script>
     function toggleBot(f) {
       const p = document.getElementById('ai-panel');
